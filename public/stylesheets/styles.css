@@ -1,4 +1,4 @@
-/* 
+/*
 Logical Properties Cheatsheet (TO BE DELETED)
 
 affects width?  = inline
@@ -15,7 +15,7 @@ block {
 }
 */
 
-/* 
+/*
 ==========================================================================
     GLOBAL
 ==========================================================================
@@ -47,12 +47,7 @@ body {
     background-color: var(--bg-color);
 }
 
-main,
-footer {
-    margin-inline: 2rem;
-}
-
-section {
+main {
     margin: 2rem;
 }
 
@@ -72,27 +67,26 @@ input:is([type="text"], [type="email"], [type="password"]) {
     color: white;
     border-radius: 10px;
     padding: 0.6rem 1rem;
-}
 
-hr {
-    margin: 0.5rem 2rem;
-    border: 0;
-    border-block-start: 1px solid var(--light-green);
+    &:focus {
+        outline: none;
+    }
 }
 
 a {
     color: white;
-    text-decoration: underline wavy var(--light-green) 1.5px;
+    text-decoration: underline wavy var(--light-green) 1px;
     text-underline-offset: 1px;
     transition: 0.2s;
 
     &:hover:not(.btn-primary, .btn-secondary) {
         color: var(--light-green);
-        text-underline-offset: 5px;
+        text-underline-offset: 4px;
+        text-decoration-color: transparent;
     }
 }
 
-/* 
+/*
 ==========================================================================
     COMPONENT CLASSES
 ==========================================================================
@@ -132,7 +126,7 @@ a {
     }
 }
 
-/* 
+/*
 ==========================================================================
     NAVBAR
 ==========================================================================
@@ -140,9 +134,7 @@ a {
 nav {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     padding-block: 1rem;
-    margin-inline: 2rem;
     background-color: var(--bg-color);
 }
 
@@ -158,9 +150,14 @@ nav {
     position: sticky;
     inset-block-start: 0;
     z-index: 100;
+    border-block-end: 1px solid var(--light-green);
+    justify-content: space-around;
 }
 
 .tabs {
+    margin-block: 1rem 2rem;
+    justify-content: center;
+
     ul {
         column-gap: 2.5rem;
     }
@@ -172,13 +169,12 @@ nav {
 
     a {
         display: flex;
-        color: white;
         text-decoration-color: transparent;
         gap: 0.6rem;
 
         &:hover,
         &:focus {
-            text-decoration: underline wavy var(--light-green) 1.5px;
+            text-decoration: underline wavy var(--light-green) 1px;
             text-underline-offset: 8px;
         }
     }
@@ -193,33 +189,63 @@ search {
     }
 }
 
-/* 
+/*
 ==========================================================================
     LOGIN / SIGNUP
 ==========================================================================
 */
-.auth form {
+.auth {
+    min-block-size: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    fieldset {
+        display: grid;
+        margin: auto;
+        inline-size: 40vw;
+        padding: 2rem;
+
+        legend {
+            padding: 0.2rem 0.5rem;
+            font-size: x-large;
+        }
+
+        input {
+            margin-block-end: 1rem;
+        }
+
+        button {
+            margin-block: 1rem;
+        }
+    }
+}
+
+/*
+==========================================================================
+    FOOTER
+==========================================================================
+*/
+footer {
     display: grid;
-    position: relative;
-    margin-inline: auto;
-    inline-size: 40vw;
-    padding: 2rem;
-    border: 1px solid white;
+    grid-template-columns: repeat(3, 1fr);
+    margin-block-start: 5rem;
+    border-block-start: 1px solid var(--light-green);
+
+    div {
+        padding: 1rem;
+    }
 
     h2 {
-        position: absolute;
-        inset-block-start: 0;
-        margin: -1.5rem 1rem 0;
-        background: var(--bg-color);
-        padding: 0.2rem 0.5rem;
-        font-size: xx-large;
-    }
-
-    input {
         margin-block-end: 1rem;
+        font-size: large;
     }
 
-    button {
-        margin-block: 1rem;
+    ul {
+        list-style-type: none;
+    }
+
+    li {
+        line-height: 1.5;
     }
 }

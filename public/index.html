@@ -11,7 +11,7 @@
 <body>
     <!-- MAIN NAVBAR -->
     <nav class="main-nav">
-        <h1><a href="#"><img src="https://placehold.co/200x50?text=Logo" alt="brand logo"></a></h1>
+        <h1><a href="#"><img src="https://placehold.co/200x50?text=Birdwatching+Forum+Logo" alt="brand logo"></a></h1>
 
         <!-- Search Bar -->
         <search>
@@ -25,13 +25,10 @@
         </ul>
     </nav>
 
-    <hr>
-
     <!-- CONTENT NAVBAR -->
     <nav class="tabs">
         <ul class="nav-links">
             <li><a href="#"><img src="./assets/explore.svg" alt="">Browse</a></li>
-            <li><a href="#"><img src="./assets/search.svg" alt="">Search</a></li>
             <li><a href="#"><img src="./assets/group.svg" alt="">Following</a></li>
         </ul>
     </nav>
@@ -49,55 +46,82 @@
         <!-- USER LOGIN -->
         <section id="login" class="auth">
             <form id="login-form">
-                <h2>Log In</h2>
+                <fieldset>
+                    <legend>
+                        <h2>Log In</h2>
+                    </legend>
 
-                <!-- Email -->
-                <label for="login-email">Email</label>
-                <input type="email" id="login-email" name="email">
-                <p id="login-email-error" class="error-msg"></p>
+                    <!-- Email -->
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" name="email">
+                    <p id="login-email-error" class="error-msg"></p>
 
-                <!-- Password -->
-                <label for="login-password">Password</label>
-                <input type="password" id="login-password" name="password">
-                <p id="login-password-error" class="error-msg"></p>
+                    <!-- Password -->
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password">
+                    <p id="login-password-error" class="error-msg"></p>
 
-                <button type="submit" class="btn-primary">Log In</button>
-                <p>New here? <a href="#register">Click to register.</a></p>
+                    <button type="submit" class="btn-primary">Log In</button>
+                    <p>New here? <a href="#register">Click to register.</a></p>
+                </fieldset>
             </form>
         </section>
 
         <!-- USER REGISTRATION -->
         <section id="register" class="auth">
-            <form id="register-form" novalidate>
-                <h2>Register</h2>
+            <form id="register-form">
+                <fieldset>
+                    <legend>
+                        <h2>Register</h2>
+                    </legend>
 
-                <!-- Username -->
-                <label for="register-username">Username</label>
-                <input type="text" id="register-username" name="username">
-                <p id="register-username-error" class="error-msg"></p>
+                    <!-- Username -->
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" name="username">
+                    <p id="register-username-error" class="error-msg"></p>
 
-                <!-- Name -->
-                <label for="register-name">Full Name</label>
-                <input type="text" id="register-name" name="name">
-                <p id="register-name-error" class="error-msg"></p>
+                    <!-- Name -->
+                    <label for="register-name">Name</label>
+                    <input type="text" id="register-name" name="name">
+                    <p id="register-name-error" class="error-msg"></p>
 
-                <!-- Email -->
-                <label for="register-email">Email</label>
-                <input type="email" id="register-email" name="email">
-                <p id="register-email-error" class="error-msg"></p>
+                    <!-- Email -->
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" name="email">
+                    <p id="register-email-error" class="error-msg"></p>
 
-                <!-- Password -->
-                <label for="register-password">Password</label>
-                <input type="password" id="register-password" name="password">
-                <p id="register-password-error" class="error-msg"></p>
+                    <!-- Password -->
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" name="password">
+                    <p id="register-password-error" class="error-msg"></p>
 
-                <button type="submit" class="btn-primary">Create Account</button>
-                <p>Already have an account? <a href="#login">Click to log in.</a></p>
+                    <button type="submit" class="btn-primary">Create Account</button>
+                    <p>Already have an account? <a href="#login">Click to log in.</a></p>
+                </fieldset>
             </form>
         </section>
     </main>
 
     <footer>
+        <div>
+            <h2>ACCOUNT</h2>
+            <ul>
+                <li><a href="">Log In</a></li>
+                <li><a href="">Sign Up</a></li>
+            </ul>
+        </div>
+        <div>
+            <h2>FORUM</h2>
+            <ul>
+                <li><a href="">Browse</a></li>
+                <li><a href="">Search</a></li>
+                <li><a href="">Following</a></li>
+            </ul>
+        </div>
+        <div>
+            <h2>COMPANY</h2>
+            <p>&copy; 2026 COMPANY. All rights reserved.</p>
+        </div>
     </footer>
 </body>
 
