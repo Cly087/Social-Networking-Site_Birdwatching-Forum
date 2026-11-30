@@ -59,10 +59,11 @@ img {
 input,
 button {
     font: inherit;
+    color: inherit;
 }
 
 input:is([type="text"], [type="email"], [type="password"]) {
-    border: var(--light-green) solid 1px;
+    border: 0;
     background-color: var(--elevated);
     color: white;
     border-radius: 10px;
@@ -126,6 +127,11 @@ a {
     }
 }
 
+.ui-icon {
+    block-size: 18px;
+    inline-size: auto;
+}
+
 /*
 ==========================================================================
     NAVBAR
@@ -154,17 +160,21 @@ nav {
     justify-content: space-around;
 }
 
+search {
+    display: flex;
+    inline-size: 40%;
+
+    input {
+        inline-size: 100%;
+    }
+}
+
 .tabs {
     margin-block: 1rem 2rem;
     justify-content: center;
 
     ul {
         column-gap: 2.5rem;
-    }
-
-    img {
-        block-size: 18px;
-        inline-size: auto;
     }
 
     a {
@@ -177,15 +187,6 @@ nav {
             text-decoration: underline wavy var(--light-green) 1px;
             text-underline-offset: 8px;
         }
-    }
-}
-
-search {
-    display: flex;
-    inline-size: 40%;
-
-    input {
-        inline-size: 100%;
     }
 }
 
@@ -205,6 +206,7 @@ search {
         margin: auto;
         inline-size: 40vw;
         padding: 2rem;
+        border-radius: 10px;
 
         legend {
             padding: 0.2rem 0.5rem;
@@ -226,7 +228,7 @@ search {
     FOOTER
 ==========================================================================
 */
-footer {
+footer:not(.post-actions) {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     margin-block-start: 5rem;
@@ -247,5 +249,82 @@ footer {
 
     li {
         line-height: 1.5;
+    }
+}
+
+/*
+==========================================================================
+    FEED
+==========================================================================
+*/
+.feed {
+    display: grid;
+    gap: 1.25rem;
+    max-inline-size: 44rem;
+    margin-inline: auto;
+}
+
+.post {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+    background-color: var(--surface);
+    border: 1px solid var(--elevated);
+    border-radius: 14px;
+
+    a {
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    p {
+        line-height: 1.5;
+    }
+}
+
+.post header {
+    /* display: flex;
+    align-items: center;
+    justify-content: space-between; */
+
+    time {
+        opacity: 0.8;
+    }
+}
+
+/* .tag {
+    padding: 0.2rem 0.65rem;
+    font-size: 0.8rem;
+    color: var(--yellow);
+    background-color: var(--elevated);
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    margin-inline-start: auto;
+} */
+
+.post-actions {
+    display: flex;
+    gap: 0.5rem;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid var(--elevated);
+
+    button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.5rem 0.75rem;
+        background-color: var(--elevated);
+        border: 0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.2s;
+
+        &:active {
+            background-color: var(--bg-color);
+        }
+
+        &:last-child {
+            margin-inline-start: auto;
+        }
     }
 }
