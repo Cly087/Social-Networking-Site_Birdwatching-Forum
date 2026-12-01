@@ -25,120 +25,123 @@
         </ul>
     </nav>
 
-    <!-- CONTENT NAVBAR -->
-    <nav class="tabs">
-        <ul class="nav-links">
-            <li><a href="#"><img src="./assets/explore.svg" alt="" class="ui-icon">Browse</a></li>
-            <li><a href="#"><img src="./assets/group.svg" alt="" class="ui-icon">Following</a></li>
-        </ul>
-    </nav>
+    <div class="layout">
+        <!-- SIDEBAR -->
+        <nav class="sidebar">
+            <ul class="nav-links">
+                <li><a href="#"><img src="./assets/explore.svg" alt="" class="ui-icon">Browse</a></li>
+                <li><a href="#"><img src="./assets/group.svg" alt="" class="ui-icon">Following</a></li>
+            </ul>
+        </nav>
 
-    <!-- MAIN CONTENT -->
-    <main>
-        <section id="browse">
-            <div class="feed">
-                <article class="post">
-                    <header>
-                        <div>
-                            <a href="#">Author</a>
-                            <time>&middot; Some time ago</time>
-                        </div>
-                        <!-- <div class="post-tags">
+        <main>
+            <section id="browse">
+                <div class="feed">
+                    <article class="post">
+                        <header>
+                            <div>
+                                <a href="#">Author</a>
+                                <time>&middot; Some time ago</time>
+                            </div>
+                            <!-- <div class="post-tags">
                             <span class="tag">Tag 1</span>
                             <span class="tag">Tag Two</span>
                         </div> -->
-                    </header>
+                        </header>
 
-                    <h2><a href="#">Dummy post :P</a></h2>
-                    <p class="post-body">
-                        Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sunt deleniti a excepturi at libero,
-                        temporibus inventore. Reiciendis rerum saepe quia! Nihil error, officia vero fuga nam repellat
-                        et delectus facilis.
-                    </p>
+                        <h2><a href="#">Dummy post :P</a></h2>
+                        <p class="post-body">
+                            Lorem ipsum dolor sit <i>amet</i>, consectetur adipisicing <b>elit</b>. Sunt deleniti a
+                            excepturi at libero, temporibus inventore. <del>Reiciendis rerum saepe quia!</del> Nihil
+                            error, officia vero fuga nam repellat et delectus facilis. <a
+                                href="https://www.lipsum.com/">Lorem ipsum.</a>
+                        </p>
 
-                    <footer class="post-actions">
-                        <button type="button">
-                            <img src="./assets/heart.svg" alt="" class="ui-icon">
-                            <span class="like-count">0</span>
-                        </button>
-                        <button type="button">
-                            <img src="./assets/comment.svg" alt="" class="ui-icon">
-                            <span class="comment-count">0</span>
-                        </button>
-                        <button type="button">
-                            <img src="./assets/share.svg" alt="" class="ui-icon">
-                        </button>
-                    </footer>
-                </article>
-        </section>
+                        <footer class="post-actions">
+                            <button type="button">
+                                <img src="./assets/heart.svg" alt="" class="ui-icon">
+                                <span class="like-count">0</span>
+                            </button>
+                            <button type="button">
+                                <img src="./assets/comment.svg" alt="" class="ui-icon">
+                                <span class="comment-count">0</span>
+                            </button>
+                            <button type="button">
+                                <img src="./assets/share.svg" alt="" class="ui-icon">
+                            </button>
+                        </footer>
+                    </article>
+                </div>
+            </section>
 
-        <section id="content-search">
-        </section>
+            <section id="content-search">
+            </section>
 
-        <section id="following">
-        </section>
+            <section id="following">
+            </section>
 
-        <!-- USER LOGIN -->
-        <section id="login" class="auth">
-            <form id="login-form">
-                <fieldset>
-                    <legend>
-                        <h2>Log In</h2>
-                    </legend>
+            <!-- USER LOGIN -->
+            <section id="login" class="auth">
+                <form id="login-form">
+                    <fieldset>
+                        <legend>
+                            <h2>Log In</h2>
+                        </legend>
 
-                    <!-- Email -->
-                    <label for="login-email">Email</label>
-                    <input type="email" id="login-email" name="email">
-                    <p id="login-email-error" class="error-msg"></p>
+                        <!-- Email -->
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" name="email">
+                        <p id="login-email-error" class="error-msg"></p>
 
-                    <!-- Password -->
-                    <label for="login-password">Password</label>
-                    <input type="password" id="login-password" name="password">
-                    <p id="login-password-error" class="error-msg"></p>
+                        <!-- Password -->
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" name="password">
+                        <p id="login-password-error" class="error-msg"></p>
 
-                    <button type="submit" class="btn-primary">Log In</button>
-                    <p>New here? <a href="#register">Click to register.</a></p>
-                </fieldset>
-            </form>
-        </section>
+                        <button type="submit" class="btn-primary">Log In</button>
+                        <p>New here? <a href="#register">Click to register.</a></p>
+                    </fieldset>
+                </form>
+            </section>
 
-        <!-- USER REGISTRATION -->
-        <section id="register" class="auth">
-            <form id="register-form">
-                <fieldset>
-                    <legend>
-                        <h2>Register</h2>
-                    </legend>
+            <!-- USER REGISTRATION -->
+            <section id="register" class="auth">
+                <form id="register-form">
+                    <fieldset>
+                        <legend>
+                            <h2>Register</h2>
+                        </legend>
 
-                    <!-- Username -->
-                    <label for="register-username">Username</label>
-                    <input type="text" id="register-username" name="username">
-                    <p id="register-username-error" class="error-msg"></p>
+                        <!-- Username -->
+                        <label for="register-username">Username</label>
+                        <input type="text" id="register-username" name="username">
+                        <p id="register-username-error" class="error-msg"></p>
 
-                    <!-- Name -->
-                    <label for="register-name">Name</label>
-                    <input type="text" id="register-name" name="name">
-                    <p id="register-name-error" class="error-msg"></p>
+                        <!-- Name -->
+                        <label for="register-name">Name</label>
+                        <input type="text" id="register-name" name="name">
+                        <p id="register-name-error" class="error-msg"></p>
 
-                    <!-- Email -->
-                    <label for="register-email">Email</label>
-                    <input type="email" id="register-email" name="email">
-                    <p id="register-email-error" class="error-msg"></p>
+                        <!-- Email -->
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" name="email">
+                        <p id="register-email-error" class="error-msg"></p>
 
-                    <!-- Password -->
-                    <label for="register-password">Password</label>
-                    <input type="password" id="register-password" name="password">
-                    <p id="register-password-error" class="error-msg"></p>
+                        <!-- Password -->
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" name="password">
+                        <p id="register-password-error" class="error-msg"></p>
 
-                    <button type="submit" class="btn-primary">Create Account</button>
-                    <p>Already have an account? <a href="#login">Click to log in.</a></p>
-                </fieldset>
-            </form>
-        </section>
-    </main>
+                        <button type="submit" class="btn-primary">Create Account</button>
+                        <p>Already have an account? <a href="#login">Click to log in.</a></p>
+                    </fieldset>
+                </form>
+            </section>
+        </main>
+    </div>
 
     <!-- FOOTER -->
-    <footer>
+    <footer class="site-footer">
         <div>
             <h2>ACCOUNT</h2>
             <ul>

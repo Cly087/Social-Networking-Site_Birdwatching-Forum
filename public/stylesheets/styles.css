@@ -31,6 +31,8 @@ block {
 
     --light-green-hover: #B9D49A;
     --light-green-active: #97AF7F;
+
+    --nav-height: 5rem;
 }
 
 *,
@@ -95,9 +97,7 @@ a {
 .btn-primary {
     padding: 0.75rem;
     background-color: var(--light-green);
-    border: 0;
     border-radius: 10px;
-    font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
     transition: 0.2s;
@@ -138,26 +138,24 @@ a {
 ==========================================================================
 */
 nav {
-    display: flex;
-    align-items: center;
-    padding-block: 1rem;
     background-color: var(--bg-color);
 }
 
 .nav-links {
     display: flex;
-    align-items: center;
-    justify-content: center;
     list-style-type: none;
     column-gap: 0.8rem;
 }
 
 .main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
     position: sticky;
     inset-block-start: 0;
     z-index: 100;
-    border-block-end: 1px solid var(--light-green);
-    justify-content: space-around;
+    block-size: var(--nav-height);
+    border-block-end: 1px solid var(--elevated);
 }
 
 search {
@@ -169,23 +167,46 @@ search {
     }
 }
 
-.tabs {
-    margin-block: 1rem 2rem;
-    justify-content: center;
+/*
+==========================================================================
+    LAYOUT + SIDEBAR
+==========================================================================
+*/
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+}
+
+.sidebar {
+    position: sticky;
+    inset-block-start: var(--nav-height);
+    block-size: calc(100dvh - var(--nav-height));
+    padding: 1.25rem 0.75rem;
+    background-color: var(--surface);
+    border-inline-end: 1px solid var(--elevated);
 
     ul {
-        column-gap: 2.5rem;
+        flex-direction: column;
+        align-items: stretch;
+        inline-size: 100%;
+        row-gap: 0.25rem;
     }
 
     a {
         display: flex;
-        text-decoration-color: transparent;
-        gap: 0.6rem;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.8rem 1rem;
+        border-radius: 10px;
+        text-decoration: none;
 
-        &:hover,
-        &:focus {
-            text-decoration: underline wavy var(--light-green) 1px;
-            text-underline-offset: 8px;
+        &:hover {
+            color: white;
+            background-color: var(--elevated);
+        }
+
+        &:active {
+            background-color: var(--bg-color);
         }
     }
 }
@@ -196,7 +217,7 @@ search {
 ==========================================================================
 */
 .auth {
-    min-block-size: 75vh;
+    min-block-size: 75dvh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -204,7 +225,7 @@ search {
     fieldset {
         display: grid;
         margin: auto;
-        inline-size: 40vw;
+        inline-size: 40dvw;
         padding: 2rem;
         border-radius: 10px;
 
@@ -228,7 +249,7 @@ search {
     FOOTER
 ==========================================================================
 */
-footer:not(.post-actions) {
+.site-footer {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     margin-block-start: 5rem;
@@ -272,23 +293,19 @@ footer:not(.post-actions) {
     border: 1px solid var(--elevated);
     border-radius: 14px;
 
-    a {
+    header a,
+    h2 a {
         font-weight: bold;
         text-decoration: none;
     }
 
-    p {
-        line-height: 1.5;
-    }
-}
-
-.post header {
-    /* display: flex;
-    align-items: center;
-    justify-content: space-between; */
-
     time {
         opacity: 0.8;
+    }
+
+
+    p {
+        line-height: 1.5;
     }
 }
 
