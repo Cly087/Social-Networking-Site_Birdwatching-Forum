@@ -49,10 +49,6 @@ body {
     background-color: var(--bg-color);
 }
 
-main {
-    margin: 2rem;
-}
-
 img {
     max-inline-size: 100%;
     block-size: auto;
@@ -97,6 +93,7 @@ a {
 .btn-primary {
     padding: 0.75rem;
     background-color: var(--light-green);
+    border: 0;
     border-radius: 10px;
     font-weight: bold;
     cursor: pointer;
@@ -114,16 +111,18 @@ a {
 }
 
 .btn-secondary {
+    align-items: center;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
     text-decoration: none;
-    padding: 0.75rem;
 
     &:hover {
+        color: white;
         background-color: var(--elevated);
-        border-radius: 10px;
     }
 
     &:active {
-        background-color: var(--surface);
+        background-color: var(--bg-color);
     }
 }
 
@@ -159,11 +158,20 @@ nav {
 }
 
 search {
+    position: relative;
     display: flex;
+    align-items: center;
     inline-size: 40%;
 
     input {
         inline-size: 100%;
+        text-indent: 1.5rem;
+    }
+
+    img {
+        position: absolute;
+        inset-inline-start: 1rem;
+        pointer-events: none;
     }
 }
 
@@ -172,6 +180,10 @@ search {
     LAYOUT + SIDEBAR
 ==========================================================================
 */
+main {
+    margin: 2rem;
+}
+
 .layout {
     display: grid;
     grid-template-columns: 1fr 4fr;
@@ -194,19 +206,11 @@ search {
 
     a {
         display: flex;
-        align-items: center;
         gap: 0.75rem;
-        padding: 0.8rem 1rem;
-        border-radius: 10px;
-        text-decoration: none;
 
-        &:hover {
-            color: white;
-            background-color: var(--elevated);
-        }
-
+        &:focus,
         &:active {
-            background-color: var(--bg-color);
+            background-color: var(--elevated);
         }
     }
 }
@@ -228,6 +232,7 @@ search {
         inline-size: 40dvw;
         padding: 2rem;
         border-radius: 10px;
+        border: 2px solid white;
 
         legend {
             padding: 0.2rem 0.5rem;
