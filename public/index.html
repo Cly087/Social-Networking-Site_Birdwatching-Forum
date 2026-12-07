@@ -20,7 +20,9 @@
         </search>
 
         <!-- User Registration and Login -->
-        <ul class="nav-links">
+        <ul>
+            <li><a href="#create-post" id="create-post-btn" class="btn-primary"><img src="./assets/add.svg" alt=""
+                        class="ui-icon">Create Post</a></li>
             <li><a href="#login" class="btn-secondary">Login</a></li>
             <li><a href="#register" class="btn-primary">Register</a></li>
         </ul>
@@ -29,7 +31,7 @@
     <div class="layout">
         <!-- SIDEBAR -->
         <nav class="sidebar">
-            <ul class="nav-links">
+            <ul>
                 <li>
                     <a href="#" class="btn-secondary"><img src="./assets/explore.svg" alt="" class="ui-icon">Browse</a>
                 </li>
@@ -40,6 +42,23 @@
         </nav>
 
         <main>
+            <!-- CREATE POST -->
+            <section id="create-post">
+                <form id="post-form" class="composer">
+                    <label for="post-title">Title</label>
+                    <input type="text" id="post-title" name="title" placeholder="Title" maxlength="120">
+
+                    <label for="post-body">Post body</label>
+                    <textarea id="post-body" name="body" rows="3" maxlength="2000"
+                        placeholder="What did you spot today?"></textarea>
+
+                    <footer>
+                        <span id="post-body-count">0 / 2000</span>
+                        <button type="submit" class="btn-primary">Post</button>
+                    </footer>
+                </form>
+            </section>
+
             <section id="browse">
                 <div class="feed">
                     <article class="post">
@@ -48,10 +67,6 @@
                                 <a href="#">Author</a>
                                 <time>&middot; Some time ago</time>
                             </div>
-                            <!-- <div class="post-tags">
-                            <span class="tag">Tag 1</span>
-                            <span class="tag">Tag Two</span>
-                        </div> -->
                         </header>
 
                         <h2><a href="#">Dummy post :P</a></h2>
@@ -79,9 +94,6 @@
                 </div>
             </section>
 
-            <section id="content-search">
-            </section>
-
             <section id="following">
             </section>
 
@@ -104,7 +116,7 @@
                         <p id="login-password-error" class="error-msg"></p>
 
                         <button type="submit" class="btn-primary">Log In</button>
-                        <p>New here? <a href="#register">Click to register.</a></p>
+                        <p class="redirect">New here? <a href="#register">Click to register.</a></p>
                     </fieldset>
                 </form>
             </section>
@@ -176,10 +188,6 @@
                     <a href=""></a>
                     <time>&middot; </time>
                 </div>
-                <!-- <div class="post-tags">
-    <span class="tag">Tag 1</span>
-    <span class="tag">Tag Two</span>
-</div> -->
             </header>
 
             <h2><a href=""></a></h2>

@@ -55,31 +55,39 @@ img {
 }
 
 input,
+textarea,
 button {
     font: inherit;
     color: inherit;
 }
 
-input:is([type="text"], [type="email"], [type="password"]) {
+input:is([type="text"], [type="email"], [type="password"]),
+textarea {
     border: 0;
     background-color: var(--elevated);
     color: white;
     border-radius: 10px;
     padding: 0.6rem 1rem;
 
+    &::placeholder {
+        color: white;
+        opacity: 0.5;
+    }
+
     &:focus {
-        outline: none;
+        outline: 2px solid var(--light-green);
+        outline-offset: 2px;
     }
 }
 
 a {
     color: white;
-    text-decoration: underline wavy var(--light-green) 1px;
+    text-decoration: underline wavy var(--yellow) 1px;
     text-underline-offset: 1px;
     transition: 0.2s;
 
     &:hover:not(.btn-primary, .btn-secondary) {
-        color: var(--light-green);
+        color: var(--yellow);
         text-underline-offset: 4px;
         text-decoration-color: transparent;
     }
@@ -91,6 +99,10 @@ a {
 ==========================================================================
 */
 .btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    column-gap: 0.5rem;
     padding: 0.75rem;
     background-color: var(--light-green);
     border: 0;
@@ -136,12 +148,9 @@ a {
     NAVBAR
 ==========================================================================
 */
-nav {
-    background-color: var(--bg-color);
-}
-
-.nav-links {
+nav ul {
     display: flex;
+    align-items: center;
     list-style-type: none;
     column-gap: 0.8rem;
 }
@@ -155,6 +164,7 @@ nav {
     z-index: 100;
     block-size: var(--nav-height);
     border-block-end: 1px solid var(--elevated);
+    background-color: var(--bg-color);
 }
 
 search {
@@ -200,8 +210,7 @@ main {
     ul {
         flex-direction: column;
         align-items: stretch;
-        inline-size: 100%;
-        row-gap: 0.25rem;
+        row-gap: 0.5rem;
     }
 
     a {
@@ -235,8 +244,12 @@ main {
         border: 2px solid white;
 
         legend {
-            padding: 0.2rem 0.5rem;
+            padding-inline: 0.75rem;
             font-size: x-large;
+        }
+
+        label {
+            margin-block-end: 5px;
         }
 
         input {
@@ -286,7 +299,7 @@ main {
 .feed {
     display: grid;
     gap: 1.25rem;
-    max-inline-size: 44rem;
+    inline-size: 50dvw;
     margin-inline: auto;
 }
 
@@ -308,21 +321,10 @@ main {
         opacity: 0.8;
     }
 
-
     p {
         line-height: 1.5;
     }
 }
-
-/* .tag {
-    padding: 0.2rem 0.65rem;
-    font-size: 0.8rem;
-    color: var(--yellow);
-    background-color: var(--elevated);
-    border: 1px solid currentColor;
-    border-radius: 999px;
-    margin-inline-start: auto;
-} */
 
 .post-actions {
     display: flex;
@@ -348,5 +350,49 @@ main {
         &:last-child {
             margin-inline-start: auto;
         }
+    }
+}
+
+/*
+==========================================================================
+    CREATE POST
+==========================================================================
+*/
+.composer {
+    display: grid;
+    gap: 0.75rem;
+    inline-size: 50dvw;
+    margin-inline: auto;
+    margin-block-end: 1.25rem;
+    padding: 1.25rem;
+    background-color: var(--surface);
+    border: 1px solid var(--elevated);
+    border-radius: 14px;
+
+    input {
+        font-weight: bold;
+    }
+
+    textarea {
+        block-size: 6rem;
+        resize: vertical;
+        line-height: 1.5;
+    }
+
+    footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block-start: 0.75rem;
+        border-block-start: 1px solid var(--elevated);
+    }
+
+    span {
+        font-size: 0.85rem;
+        opacity: 0.8;
+    }
+
+    .btn-primary {
+        padding-inline: 1.5rem;
     }
 }
