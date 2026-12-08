@@ -17,24 +17,36 @@ block {
 
 /*
 ==========================================================================
-    GLOBAL
+    TOKENS
 ==========================================================================
 */
 :root {
+    /* Colours */
     --light-green: #A8C686;
+    --light-green-hover: #B9D49A;
+    --light-green-active: #97AF7F;
     --yellow: #E6B85C;
     --pink: #D98268;
 
+    /* Backgrounds */
     --bg-color: #111B18;
     --surface: #1B2923;
     --elevated: #293A30;
 
-    --light-green-hover: #B9D49A;
-    --light-green-active: #97AF7F;
+    /* Shape + motion */
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --transition: 0.2s;
 
+    /* Sizing */
     --nav-height: 5rem;
 }
 
+/*
+==========================================================================
+    RESET + BASE ELEMENTS
+==========================================================================
+*/
 *,
 *::before,
 *::after {
@@ -44,8 +56,8 @@ block {
 }
 
 body {
-    color: white;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    color: white;
     background-color: var(--bg-color);
 }
 
@@ -54,6 +66,20 @@ img {
     block-size: auto;
 }
 
+a {
+    color: white;
+    text-decoration: underline wavy var(--yellow) 1px;
+    text-underline-offset: 1px;
+    transition: var(--transition);
+
+    &:hover:not(.btn-primary, .btn-secondary) {
+        color: var(--yellow);
+        text-underline-offset: 4px;
+        text-decoration-color: transparent;
+    }
+}
+
+/* Form controls */
 input,
 textarea,
 button {
@@ -63,11 +89,11 @@ button {
 
 input:is([type="text"], [type="email"], [type="password"]),
 textarea {
-    border: 0;
-    background-color: var(--elevated);
-    color: white;
-    border-radius: 10px;
     padding: 0.6rem 1rem;
+    color: white;
+    background-color: var(--elevated);
+    border: 0;
+    border-radius: var(--radius-md);
 
     &::placeholder {
         color: white;
@@ -80,22 +106,9 @@ textarea {
     }
 }
 
-a {
-    color: white;
-    text-decoration: underline wavy var(--yellow) 1px;
-    text-underline-offset: 1px;
-    transition: 0.2s;
-
-    &:hover:not(.btn-primary, .btn-secondary) {
-        color: var(--yellow);
-        text-underline-offset: 4px;
-        text-decoration-color: transparent;
-    }
-}
-
 /*
 ==========================================================================
-    COMPONENT CLASSES
+    SHARED COMPONENTS
 ==========================================================================
 */
 .btn-primary {
@@ -104,14 +117,14 @@ a {
     justify-content: center;
     column-gap: 0.5rem;
     padding: 0.75rem;
-    background-color: var(--light-green);
-    border: 0;
-    border-radius: 10px;
     font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
     color: var(--bg-color);
     text-decoration: none;
+    background-color: var(--light-green);
+    border: 0;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
 
     &:hover {
         background-color: var(--light-green-hover);
@@ -125,8 +138,8 @@ a {
 .btn-secondary {
     align-items: center;
     padding: 0.8rem 1rem;
-    border-radius: 10px;
     text-decoration: none;
+    border-radius: var(--radius-md);
 
     &:hover {
         color: white;
@@ -143,6 +156,14 @@ a {
     inline-size: auto;
 }
 
+.post,
+.composer {
+    padding: 1.25rem;
+    background-color: var(--surface);
+    border: 1px solid var(--elevated);
+    border-radius: var(--radius-lg);
+}
+
 /*
 ==========================================================================
     NAVBAR
@@ -151,8 +172,8 @@ a {
 nav ul {
     display: flex;
     align-items: center;
-    list-style-type: none;
     column-gap: 0.8rem;
+    list-style-type: none;
 }
 
 .main-nav {
@@ -163,14 +184,14 @@ nav ul {
     inset-block-start: 0;
     z-index: 100;
     block-size: var(--nav-height);
-    border-block-end: 1px solid var(--elevated);
     background-color: var(--bg-color);
+    border-block-end: 1px solid var(--elevated);
 }
 
 search {
-    position: relative;
     display: flex;
     align-items: center;
+    position: relative;
     inline-size: 40%;
 
     input {
@@ -190,13 +211,13 @@ search {
     LAYOUT + SIDEBAR
 ==========================================================================
 */
-main {
-    margin: 2rem;
-}
-
 .layout {
     display: grid;
     grid-template-columns: 1fr 4fr;
+}
+
+main {
+    margin: 2rem;
 }
 
 .sidebar {
@@ -224,24 +245,124 @@ main {
     }
 }
 
+.composer,
+.feed {
+    inline-size: 50dvw;
+    margin-inline: auto;
+}
+
 /*
 ==========================================================================
-    LOGIN / SIGNUP
+    COMPOSER (CREATE POST)
+==========================================================================
+*/
+.composer {
+    display: grid;
+    gap: 0.75rem;
+    margin-block-end: 1.25rem;
+
+    input {
+        font-weight: bold;
+    }
+
+    textarea {
+        block-size: 6rem;
+        line-height: 1.5;
+        resize: vertical;
+    }
+
+    footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-block-start: 0.75rem;
+        border-block-start: 1px solid var(--elevated);
+    }
+
+    span {
+        font-size: 0.85rem;
+        opacity: 0.8;
+    }
+
+    .btn-primary {
+        padding-inline: 1.5rem;
+    }
+}
+
+/*
+==========================================================================
+    FEED + POSTS
+==========================================================================
+*/
+.feed {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.post {
+    display: grid;
+    gap: 1rem;
+
+    header a,
+    h2 a {
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    time {
+        opacity: 0.8;
+    }
+
+    p {
+        line-height: 1.5;
+    }
+}
+
+.post-actions {
+    display: flex;
+    gap: 0.5rem;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid var(--elevated);
+
+    button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.5rem 0.75rem;
+        background-color: var(--elevated);
+        border: 0;
+        border-radius: var(--radius-md);
+        cursor: pointer;
+        transition: var(--transition);
+
+        &:active {
+            background-color: var(--bg-color);
+        }
+
+        &:last-child {
+            margin-inline-start: auto;
+        }
+    }
+}
+
+/*
+==========================================================================
+    AUTH (LOGIN / REGISTER)
 ==========================================================================
 */
 .auth {
-    min-block-size: 75dvh;
     display: flex;
     justify-content: center;
     align-items: center;
+    min-block-size: 75dvh;
 
     fieldset {
         display: grid;
         margin: auto;
         inline-size: 40dvw;
         padding: 2rem;
-        border-radius: 10px;
         border: 2px solid white;
+        border-radius: var(--radius-md);
 
         legend {
             padding-inline: 0.75rem;
@@ -288,111 +409,5 @@ main {
 
     li {
         line-height: 1.5;
-    }
-}
-
-/*
-==========================================================================
-    FEED
-==========================================================================
-*/
-.feed {
-    display: grid;
-    gap: 1.25rem;
-    inline-size: 50dvw;
-    margin-inline: auto;
-}
-
-.post {
-    display: grid;
-    gap: 1rem;
-    padding: 1.25rem;
-    background-color: var(--surface);
-    border: 1px solid var(--elevated);
-    border-radius: 14px;
-
-    header a,
-    h2 a {
-        font-weight: bold;
-        text-decoration: none;
-    }
-
-    time {
-        opacity: 0.8;
-    }
-
-    p {
-        line-height: 1.5;
-    }
-}
-
-.post-actions {
-    display: flex;
-    gap: 0.5rem;
-    padding-block-start: 0.75rem;
-    border-block-start: 1px solid var(--elevated);
-
-    button {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        padding: 0.5rem 0.75rem;
-        background-color: var(--elevated);
-        border: 0;
-        border-radius: 10px;
-        cursor: pointer;
-        transition: 0.2s;
-
-        &:active {
-            background-color: var(--bg-color);
-        }
-
-        &:last-child {
-            margin-inline-start: auto;
-        }
-    }
-}
-
-/*
-==========================================================================
-    CREATE POST
-==========================================================================
-*/
-.composer {
-    display: grid;
-    gap: 0.75rem;
-    inline-size: 50dvw;
-    margin-inline: auto;
-    margin-block-end: 1.25rem;
-    padding: 1.25rem;
-    background-color: var(--surface);
-    border: 1px solid var(--elevated);
-    border-radius: 14px;
-
-    input {
-        font-weight: bold;
-    }
-
-    textarea {
-        block-size: 6rem;
-        resize: vertical;
-        line-height: 1.5;
-    }
-
-    footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding-block-start: 0.75rem;
-        border-block-start: 1px solid var(--elevated);
-    }
-
-    span {
-        font-size: 0.85rem;
-        opacity: 0.8;
-    }
-
-    .btn-primary {
-        padding-inline: 1.5rem;
     }
 }
