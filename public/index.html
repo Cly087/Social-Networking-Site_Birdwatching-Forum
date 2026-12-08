@@ -11,7 +11,8 @@
 <body>
     <!-- MAIN NAVBAR -->
     <nav class="main-nav">
-        <h1><a href="#"><img src="https://placehold.co/200x50?text=Birdwatching+Forum+Logo" alt="brand logo"></a></h1>
+        <h1><a href="#browse"><img src="https://placehold.co/200x50?text=Birdwatching+Forum+Logo" alt="brand logo"></a>
+        </h1>
 
         <!-- Search Bar -->
         <search>
@@ -21,8 +22,10 @@
 
         <!-- User Registration and Login -->
         <ul>
-            <li><a href="#create-post" id="create-post-btn" class="btn-primary"><img src="./assets/add.svg" alt=""
-                        class="ui-icon">Create Post</a></li>
+            <li class="hidden">
+                <a href="#create-post" id="create-post-btn" class="btn-primary"><img src="./assets/add.svg" alt=""
+                        class="ui-icon">Create Post</a>
+            </li>
             <li><a href="#login" class="btn-secondary">Login</a></li>
             <li><a href="#register" class="btn-primary">Register</a></li>
         </ul>
@@ -33,17 +36,19 @@
         <nav class="sidebar">
             <ul>
                 <li>
-                    <a href="#" class="btn-secondary"><img src="./assets/explore.svg" alt="" class="ui-icon">Browse</a>
+                    <a href="#browse" class="btn-secondary"><img src="./assets/explore.svg" alt=""
+                            class="ui-icon">Browse</a>
                 </li>
                 <li>
-                    <a href="#" class="btn-secondary"><img src="./assets/group.svg" alt="" class="ui-icon">Following</a>
+                    <a href="#following" class="btn-secondary"><img src="./assets/group.svg" alt=""
+                            class="ui-icon">Following</a>
                 </li>
             </ul>
         </nav>
 
         <main>
             <!-- CREATE POST -->
-            <section id="create-post">
+            <section id="create-post" class="hidden">
                 <form id="post-form" class="composer">
                     <label for="post-title">Title</label>
                     <input type="text" id="post-title" name="title" placeholder="Title" maxlength="120">
@@ -91,14 +96,75 @@
                             </button>
                         </footer>
                     </article>
+                    <article class="post">
+                        <header>
+                            <div>
+                                <a href="#">Author</a>
+                                <time>&middot; Some time ago</time>
+                            </div>
+                        </header>
+
+                        <h2><a href="#">Dummy post :P</a></h2>
+                        <p class="post-body">
+                            <a href="https://www.lipsum.com/">Lorem ipsum</a> dolor sit <i>amet</i>, consectetur
+                            adipisicing <b>elit</b>. Sunt deleniti a excepturi at libero, temporibus inventore.
+                            <del>Reiciendis rerum saepe quia!</del> Nihil error, officia vero fuga nam repellat et
+                            delectus facilis.
+                        </p>
+
+                        <footer class="post-actions">
+                            <button type="button">
+                                <img src="./assets/heart.svg" alt="" class="ui-icon">
+                                <span class="like-count">0</span>
+                            </button>
+                            <button type="button">
+                                <img src="./assets/comment.svg" alt="" class="ui-icon">
+                                <span class="comment-count">0</span>
+                            </button>
+                            <button type="button">
+                                <img src="./assets/share.svg" alt="" class="ui-icon">
+                            </button>
+                        </footer>
+                    </article>
+                    <article class="post">
+                        <header>
+                            <div>
+                                <a href="#">Author</a>
+                                <time>&middot; Some time ago</time>
+                            </div>
+                        </header>
+
+                        <h2><a href="#">Dummy post :P</a></h2>
+                        <p class="post-body">
+                            <a href="https://www.lipsum.com/">Lorem ipsum</a> dolor sit <i>amet</i>, consectetur
+                            adipisicing <b>elit</b>. Sunt deleniti a excepturi at libero, temporibus inventore.
+                            <del>Reiciendis rerum saepe quia!</del> Nihil error, officia vero fuga nam repellat et
+                            delectus facilis.
+                        </p>
+
+                        <footer class="post-actions">
+                            <button type="button">
+                                <img src="./assets/heart.svg" alt="" class="ui-icon">
+                                <span class="like-count">0</span>
+                            </button>
+                            <button type="button">
+                                <img src="./assets/comment.svg" alt="" class="ui-icon">
+                                <span class="comment-count">0</span>
+                            </button>
+                            <button type="button">
+                                <img src="./assets/share.svg" alt="" class="ui-icon">
+                            </button>
+                        </footer>
+                    </article>
+
                 </div>
             </section>
 
-            <section id="following">
+            <section id="following" class="hidden">
             </section>
 
             <!-- USER LOGIN -->
-            <section id="login" class="auth">
+            <section id="login" class="auth hidden">
                 <form id="login-form">
                     <fieldset>
                         <legend>
@@ -116,13 +182,13 @@
                         <p id="login-password-error" class="error-msg"></p>
 
                         <button type="submit" class="btn-primary">Log In</button>
-                        <p class="redirect">New here? <a href="#register">Click to register.</a></p>
+                        <p>New here? <a href="#register">Click to register.</a></p>
                     </fieldset>
                 </form>
             </section>
 
             <!-- USER REGISTRATION -->
-            <section id="register" class="auth">
+            <section id="register" class="auth hidden">
                 <form id="register-form">
                     <fieldset>
                         <legend>
@@ -158,7 +224,7 @@
     </div>
 
     <!-- FOOTER -->
-    <footer class="site-footer">
+    <footer class="site-footer hidden">
         <div>
             <h2>ACCOUNT</h2>
             <ul>
@@ -208,6 +274,8 @@
             </footer>
         </article>
     </template>
+
+    <script src="./js/navigation.js"></script>
 </body>
 
 </html>
