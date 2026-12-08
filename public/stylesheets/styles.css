@@ -1,7 +1,7 @@
 /*
 ==========================================================================
     ---------- TABLE OF CONTENTS ----------
-    1 - Tokens
+    1 - Tokens + Assets
     2 - Reset + Base Elements
     3 - Shared Components
     4 - Navbar
@@ -15,7 +15,7 @@
 
 /*
 ==========================================================================
-    1 - TOKENS
+    1 - TOKENS + ASSETS
 ==========================================================================
 */
 :root {
@@ -38,6 +38,30 @@
 
     /* Sizing */
     --nav-height: 5rem;
+}
+
+.icon-search {
+    --icon: url("../assets/search.svg");
+}
+
+.icon-explore {
+    --icon: url("../assets/explore.svg");
+}
+
+.icon-group {
+    --icon: url("../assets/group.svg");
+}
+
+.icon-heart {
+    --icon: url("../assets/heart.svg");
+}
+
+.icon-comment {
+    --icon: url("../assets/comment.svg");
+}
+
+.icon-share {
+    --icon: url("../assets/share.svg");
 }
 
 /*
@@ -144,7 +168,7 @@ textarea {
     border-radius: var(--radius-md);
 
     &:hover {
-        color: white;
+        color: var(--light-green);
         background-color: var(--elevated);
     }
 
@@ -154,8 +178,11 @@ textarea {
 }
 
 .ui-icon {
+    display: inline-block;
+    inline-size: 18px;
     block-size: 18px;
-    inline-size: auto;
+    background-color: currentColor;
+    mask: var(--icon) center / contain no-repeat;
 }
 
 .post,
@@ -201,7 +228,7 @@ search {
         text-indent: 1.5rem;
     }
 
-    img {
+    span {
         position: absolute;
         inset-inline-start: 1rem;
         pointer-events: none;
@@ -245,7 +272,7 @@ main {
         gap: 0.75rem;
 
         &:focus,
-        &:active {
+        &.active {
             background-color: var(--elevated);
         }
     }

@@ -16,7 +16,7 @@
 
         <!-- Search Bar -->
         <search>
-            <img src="./assets/search.svg" alt="" class="ui-icon">
+            <span class="ui-icon icon-search"></span>
             <input type="text" placeholder="Search...">
         </search>
 
@@ -36,12 +36,9 @@
         <nav class="sidebar">
             <ul>
                 <li>
-                    <a href="#browse" class="btn-secondary"><img src="./assets/explore.svg" alt=""
-                            class="ui-icon">Browse</a>
+                    <a href="#browse" class="btn-secondary"><span class="ui-icon icon-explore"></span>Browse</a>
                 </li>
-                <li>
-                    <a href="#following" class="btn-secondary"><img src="./assets/group.svg" alt=""
-                            class="ui-icon">Following</a>
+                <li><a href="#following" class="btn-secondary"><span class="ui-icon icon-group"></span>Following</a>
                 </li>
             </ul>
         </nav>
@@ -64,14 +61,13 @@
                 </form>
             </section>
 
+            <!-- FEED -->
             <section id="browse">
                 <div class="feed">
                     <article class="post">
                         <header>
-                            <div>
-                                <a href="#">Author</a>
-                                <time>&middot; Some time ago</time>
-                            </div>
+                            <a href="#">Author</a>
+                            <time>&middot; Some time ago</time>
                         </header>
 
                         <h2><a href="#">Dummy post :P</a></h2>
@@ -84,82 +80,22 @@
 
                         <footer class="post-actions">
                             <button type="button">
-                                <img src="./assets/heart.svg" alt="" class="ui-icon">
+                                <span class="ui-icon icon-heart"></span>
                                 <span class="like-count">0</span>
                             </button>
                             <button type="button">
-                                <img src="./assets/comment.svg" alt="" class="ui-icon">
+                                <span class="ui-icon icon-comment"></span>
                                 <span class="comment-count">0</span>
                             </button>
                             <button type="button">
-                                <img src="./assets/share.svg" alt="" class="ui-icon">
+                                <span class="ui-icon icon-share"></span>
                             </button>
                         </footer>
                     </article>
-                    <article class="post">
-                        <header>
-                            <div>
-                                <a href="#">Author</a>
-                                <time>&middot; Some time ago</time>
-                            </div>
-                        </header>
-
-                        <h2><a href="#">Dummy post :P</a></h2>
-                        <p class="post-body">
-                            <a href="https://www.lipsum.com/">Lorem ipsum</a> dolor sit <i>amet</i>, consectetur
-                            adipisicing <b>elit</b>. Sunt deleniti a excepturi at libero, temporibus inventore.
-                            <del>Reiciendis rerum saepe quia!</del> Nihil error, officia vero fuga nam repellat et
-                            delectus facilis.
-                        </p>
-
-                        <footer class="post-actions">
-                            <button type="button">
-                                <img src="./assets/heart.svg" alt="" class="ui-icon">
-                                <span class="like-count">0</span>
-                            </button>
-                            <button type="button">
-                                <img src="./assets/comment.svg" alt="" class="ui-icon">
-                                <span class="comment-count">0</span>
-                            </button>
-                            <button type="button">
-                                <img src="./assets/share.svg" alt="" class="ui-icon">
-                            </button>
-                        </footer>
-                    </article>
-                    <article class="post">
-                        <header>
-                            <div>
-                                <a href="#">Author</a>
-                                <time>&middot; Some time ago</time>
-                            </div>
-                        </header>
-
-                        <h2><a href="#">Dummy post :P</a></h2>
-                        <p class="post-body">
-                            <a href="https://www.lipsum.com/">Lorem ipsum</a> dolor sit <i>amet</i>, consectetur
-                            adipisicing <b>elit</b>. Sunt deleniti a excepturi at libero, temporibus inventore.
-                            <del>Reiciendis rerum saepe quia!</del> Nihil error, officia vero fuga nam repellat et
-                            delectus facilis.
-                        </p>
-
-                        <footer class="post-actions">
-                            <button type="button">
-                                <img src="./assets/heart.svg" alt="" class="ui-icon">
-                                <span class="like-count">0</span>
-                            </button>
-                            <button type="button">
-                                <img src="./assets/comment.svg" alt="" class="ui-icon">
-                                <span class="comment-count">0</span>
-                            </button>
-                            <button type="button">
-                                <img src="./assets/share.svg" alt="" class="ui-icon">
-                            </button>
-                        </footer>
-                    </article>
-
                 </div>
             </section>
 
+            <!-- FOLLOWING -->
             <section id="following" class="hidden">
             </section>
 
@@ -247,29 +183,31 @@
     </footer>
 
     <!-- TEMPLATES -->
+    <!-- Post Card -->
     <template id="post-template">
         <article class="post">
+            <!-- Post Metadata-->
             <header>
-                <div>
-                    <a href=""></a>
-                    <time>&middot; </time>
-                </div>
+                <a href=""></a>
+                <time>&middot; </time>
             </header>
 
+            <!-- Post Content -->
             <h2><a href=""></a></h2>
             <p class="post-body"></p>
 
+            <!-- Post Actions -->
             <footer class="post-actions">
                 <button type="button">
-                    <img src="./assets/heart.svg" alt="" class="ui-icon">
+                    <span class="ui-icon icon-heart"></span>
                     <span class="like-count">0</span>
                 </button>
                 <button type="button">
-                    <img src="./assets/comment.svg" alt="" class="ui-icon">
+                    <span class="ui-icon icon-comment"></span>
                     <span class="comment-count">0</span>
                 </button>
                 <button type="button">
-                    <img src="./assets/share.svg" alt="" class="ui-icon">
+                    <span class="ui-icon icon-share"></span>
                 </button>
             </footer>
         </article>
