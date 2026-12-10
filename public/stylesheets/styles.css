@@ -243,10 +243,6 @@ search {
 .layout {
     display: grid;
     grid-template-columns: 1fr 4fr;
-
-    &:has(.sidebar.hidden) {
-        grid-template-columns: 1fr;
-    }
 }
 
 main {
@@ -384,15 +380,27 @@ main {
 ==========================================================================
 */
 .auth {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-block-size: 75dvh;
+    margin: auto;
+    padding: 2rem;
+    color: inherit;
+    background-color: var(--surface);
+    border: 0;
+    border-radius: var(--radius-lg);
+    transition: 0.4s;
+
+    @starting-style {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    &::backdrop {
+        background-color: rgb(0 0 0 / 0.6);
+    }
 
     fieldset {
         display: grid;
         margin: auto;
-        inline-size: 40dvw;
+        inline-size: 30dvw;
         padding: 2rem;
         border: 2px solid white;
         border-radius: var(--radius-md);
