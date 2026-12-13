@@ -65,6 +65,10 @@
     --icon: url("../assets/add.svg");
 }
 
+.icon-close {
+    --icon: url("../assets/close.svg");
+}
+
 /* ==================== RESET + BASE ELEMENTS ==================== */
 *,
 *::before,
@@ -176,6 +180,25 @@ textarea {
     block-size: 18px;
     background-color: currentColor;
     mask: var(--icon) center / contain no-repeat;
+}
+
+.dialog-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    background-color: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--elevated);
+    }
 }
 
 .post,
