@@ -21,13 +21,23 @@
         </search>
 
         <!-- User Registration and Login -->
-        <ul>
-            <li class="hidden">
+        <ul class="guest-view hidden">
+            <li><a href="#login" class="btn-secondary">Login</a></li>
+            <li><a href="#register" class="btn-primary">Register</a></li>
+        </ul>
+
+        <ul class="user-view ">
+            <li>
                 <a href="#create-post" id="create-post-btn" class="btn-primary"><span
                         class="ui-icon icon-add"></span>Create Post</a>
             </li>
-            <li><a href="#login" class="btn-secondary">Login</a></li>
-            <li><a href="#register" class="btn-primary">Register</a></li>
+            <li>
+                <button id="profile-btn" popovertarget="profile-menu"><img src="avatar.png" alt=""></button>
+                <ul id="profile-menu" class="dropdown-menu" popover>
+                    <li><a href="#settings">Settings</a></li>
+                    <li><a href="#logout">Log Out</a></li>
+                </ul>
+            </li>
         </ul>
     </nav>
 
@@ -77,17 +87,6 @@
                             <del>Reiciendis rerum saepe quia!</del> Nihil error, officia vero fuga nam repellat et
                             delectus facilis.
                         </p>
-                        <pre>
-                            Dormi cara columbula.
-                            O columbula mea.
-                            Splendeat fenestra.
-                            Adsint somnian flora.
-
-                            O cara filia lunae.
-                            Ne verum amor vis fortiter.
-                            Nec iam complexum alma
-                            Capias bona, somnians a luna.
-                            </pre>
 
                         <footer class="post-actions">
                             <button type="button">
