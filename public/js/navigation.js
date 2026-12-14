@@ -1,8 +1,10 @@
 const pages = ["browse", "following", "create-post"];
-const authPages = ["login", "register"];
+const authPages = ["login", "register", "settings"];
+
+const sidebarLinks = document.querySelectorAll(".sidebar a");
+const profileMenu = document.getElementById("profile-menu");
 
 const defaultPage = "browse";
-const sidebarLinks = document.querySelectorAll(".sidebar a");
 let lastPage = defaultPage;
 
 function showPage() {
@@ -23,7 +25,10 @@ function showPage() {
     for (const id of authPages) {
         const dialog = document.getElementById(id);
         const shouldOpen = id === current;
-        if (shouldOpen && !dialog.open) dialog.showModal();
+        if (shouldOpen && !dialog.open) {
+            if (profileMenu.matches(":popover-open")) profileMenu.hidePopover();
+            dialog.showModal();
+        }
         if (!shouldOpen && dialog.open) dialog.close();
     }
 

@@ -259,11 +259,12 @@ textarea {
     anchor-name: --profile-btn;
     border: 0;
     border-radius: 50%;
+    cursor: pointer;
 
     img {
         display: block;
-        inline-size: 40px;
-        block-size: 40px;
+        inline-size: 45px;
+        block-size: 45px;
         border-radius: 50%;
         object-fit: cover;
     }
@@ -483,6 +484,34 @@ main {
         button {
             margin-block: 1rem;
         }
+    }
+}
+
+.settings {
+    div {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        place-items: center;
+        column-gap: 2rem;
+    }
+
+    form+form {
+        margin-block-start: 1.5rem;
+    }
+
+    textarea {
+        margin-block-end: 1rem;
+        block-size: 5rem;
+        resize: vertical;
+    }
+}
+
+.form-status {
+    color: var(--light-green);
+    text-align: center;
+
+    &.error {
+        color: var(--pink);
     }
 }
 
