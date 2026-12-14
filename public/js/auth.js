@@ -8,13 +8,22 @@ class AuthManager {
     }
 
     register() {
-        this.registerForm.addEventListener('submit', (e) => {
+        this.registerForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
             const formData = new FormData(e.target);
             const data = Object.fromEntries(formData.entries());
 
-            console.log(data);
+            const response = await fetch('/M01088472/users', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            console.log(result);
         });
     }
 
