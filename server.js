@@ -1,6 +1,6 @@
 import express from 'express';
 import session from 'express-session';
-import { MongoClient, ServerApiVersion, ObjectId } from "mongodb";
+import { MongoClient, ServerApiVersion } from "mongodb";
 import 'dotenv/config';
 
 const app = express();

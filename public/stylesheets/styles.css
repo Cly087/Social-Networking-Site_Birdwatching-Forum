@@ -507,8 +507,9 @@ main {
 }
 
 .form-status {
-    color: var(--light-green);
-    text-align: center;
+    &.success {
+        color: var(--light-green);
+    }
 
     &.error {
         color: var(--pink);
