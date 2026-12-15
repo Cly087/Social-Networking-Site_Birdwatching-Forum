@@ -1,11 +1,12 @@
 import express from 'express';
+import bodyParser from 'body-parser';
 import session from 'express-session';
 import { MongoClient, ServerApiVersion } from "mongodb";
 import 'dotenv/config';
 
 const app = express();
 
-app.use(express.json());
+app.use(bodyParser.json());
 app.use(express.static('public'));
 
 app.use(
@@ -29,19 +30,14 @@ const client = new MongoClient(connectionURI, {
 const database = client.db("cst2120");
 const collection = database.collection("users");
 
-async function insertOne(newUser) {
-    const result = await collection.insertOne(newUser);
-    console.log(result);
-    return result;
-}
-
-app.post('/M01088472/users', async (request, response) => {
-    const newUser = request.body;
+// Register user
+app.post('/M01088472/users', async (req, res) => {
+    const newUser = req.body;
 
     console.log("Data received: " + JSON.stringify(newUser));
 
     if (!newUser.email || !newUser.password) {
-        response.send({
+        res.send({
             error: true,
             message: "New user must have email and password"
         });
@@ -51,7 +47,7 @@ app.post('/M01088472/users', async (request, response) => {
     try {
         await insertOne(newUser);
 
-        response.send({
+        res.send({
             registration: true,
             email: newUser.email
         });
@@ -59,12 +55,68 @@ app.post('/M01088472/users', async (request, response) => {
     } catch (error) {
         console.error(error);
 
-        response.status(500).send({
+        res.send({
             error: true,
             message: "Registration failed"
         });
     }
 });
+
+// Login user
+app.post('/M01088472/login', async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        if (!email || !password) {
+            res.send({
+                error: true,
+                login: false,
+                message: 'Email and password are required.'
+            });
+        }
+
+        const user = await collection.findOne({ email });
+
+        if (!user || user.password !== password) {
+            res.send({
+                error: true,
+                login: false,
+                message: 'Username or password is incorrect.'
+            });
+        }
+
+        req.session.email = user.email;
+        res.send({ login: true, email: user.email });
+    } catch (err) {
+        console.error('Login error:', err);
+
+        res.send({
+            error: true,
+            login: false,
+            message: 'Server error during login.'
+        });
+    }
+});
+
+app.get('/M01088472/login', (req, res) => {
+    if (!req.session.email) {
+        return res.json({ login: false });
+    }
+
+    return res.json({ login: true, email: req.session.email });
+});
+
+// Logout user
+app.delete('/M01088472/login', (req, res) => {
+    req.session.destroy((err) => {
+        if (err) {
+            res.send({ error: true, message: 'Logout failed.' });
+        }
+        res.clearCookie('connect.sid');
+        res.json({ error: false, message: 'Logged out.' });
+    });
+});
+
 
 async function startServer() {
     try {
