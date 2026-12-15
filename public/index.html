@@ -11,7 +11,7 @@
 <body>
     <!-- MAIN NAVBAR -->
     <nav class="main-nav">
-        <h1><a href="#browse"><img src="https://placehold.co/200x50?text=Birdwatching+Forum+Logo" alt="brand logo"></a>
+        <h1><a href="/M01088472"><img src="https://placehold.co/200x50?text=Birdwatching+Forum+Logo" alt="brand logo"></a>
         </h1>
 
         <!-- Search Bar -->
@@ -22,19 +22,19 @@
 
         <!-- User Registration and Login -->
         <ul id="guest-view">
-            <li><a href="#login" class="btn-secondary">Login</a></li>
-            <li><a href="#register" class="btn-primary">Register</a></li>
+            <li><a href="/M01088472/login" class="btn-secondary">Login</a></li>
+            <li><a href="/M01088472/register" class="btn-primary">Register</a></li>
         </ul>
 
         <ul id="user-view" class="hidden">
             <li>
-                <a href="#create-post" id="create-post-btn" class="btn-primary"><span
+                <a href="/M01088472/create-post" id="create-post-btn" class="btn-primary"><span
                         class="ui-icon icon-add"></span>Create Post</a>
             </li>
             <li>
                 <button id="profile-btn" popovertarget="profile-menu"><img src="avatar.png" alt=""></button>
                 <ul id="profile-menu" class="dropdown-menu" popover>
-                    <li><a href="#settings" class="btn-secondary">Settings</a></li>
+                    <li><a href="/M01088472/settings" class="btn-secondary">Settings</a></li>
                     <hr>
                     <li><a id="logout-btn" href="" class="btn-secondary">Log Out</a></li>
                 </ul>
@@ -47,9 +47,9 @@
         <nav class="sidebar">
             <ul>
                 <li>
-                    <a href="#browse" class="btn-secondary"><span class="ui-icon icon-explore"></span>Browse</a>
+                    <a href="/M01088472" class="btn-secondary"><span class="ui-icon icon-explore"></span>Browse</a>
                 </li>
-                <li><a href="#following" class="btn-secondary"><span class="ui-icon icon-group"></span>Following</a>
+                <li><a href="/M01088472/feed" class="btn-secondary"><span class="ui-icon icon-group"></span>Following</a>
                 </li>
             </ul>
         </nav>
@@ -107,7 +107,7 @@
             </section>
 
             <!-- FOLLOWING -->
-            <section id="following">
+            <section id="feed">
                 <h2>Join the flock!</h2>
                 <p>Sign in to follow other birders and keep up with their latest sightings.</p>
             </section>
@@ -132,7 +132,7 @@
                         <input type="password" id="login-password" name="password" required>
 
                         <button type="submit" class="btn-primary">Log In</button>
-                        <p>New here? <a href="#register">Click to register.</a></p>
+                        <p>New here? <a href="/M01088472/register">Click to register.</a></p>
                         <p id="login-status" class="form-status"></p>
                     </fieldset>
                 </form>
@@ -166,7 +166,7 @@
                         <input type="password" id="register-password" name="password" required>
 
                         <button type="submit" class="btn-primary">Create Account</button>
-                        <p>Already have an account? <a href="#login">Click to log in.</a></p>
+                        <p>Already have an account? <a href="/M01088472/login">Click to log in.</a></p>
                         <p id="register-status" class="form-status"></p>
                     </fieldset>
                 </form>

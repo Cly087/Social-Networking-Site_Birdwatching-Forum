@@ -436,7 +436,7 @@ main {
 }
 
 /* ==================== FOLLOWING ==================== */
-#following {
+#feed {
     display: grid;
     place-items: center;
 }

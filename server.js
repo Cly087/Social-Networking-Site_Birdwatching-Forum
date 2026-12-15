@@ -7,7 +7,7 @@ import 'dotenv/config';
 const app = express();
 
 app.use(bodyParser.json());
-app.use(express.static('public'));
+app.use('/M01088472', express.static('public'));
 
 app.use(
     session({
@@ -33,29 +33,25 @@ const collection = database.collection("users");
 // Register user
 app.post('/M01088472/users', async (req, res) => {
     const newUser = req.body;
-
     console.log("Data received: " + JSON.stringify(newUser));
 
     if (!newUser.email || !newUser.password) {
-        res.send({
+        return res.send({
             error: true,
             message: "New user must have email and password"
         });
-        return;
     }
 
     try {
-        await insertOne(newUser);
+        await collection.insertOne(newUser);
 
-        res.send({
+        return res.send({
             registration: true,
             email: newUser.email
         });
-
     } catch (error) {
         console.error(error);
-
-        res.send({
+        return res.send({
             error: true,
             message: "Registration failed"
         });
@@ -68,7 +64,7 @@ app.post('/M01088472/login', async (req, res) => {
         const { email, password } = req.body;
 
         if (!email || !password) {
-            res.send({
+            return res.send({
                 error: true,
                 login: false,
                 message: 'Email and password are required.'
@@ -78,7 +74,7 @@ app.post('/M01088472/login', async (req, res) => {
         const user = await collection.findOne({ email });
 
         if (!user || user.password !== password) {
-            res.send({
+            return res.send({
                 error: true,
                 login: false,
                 message: 'Username or password is incorrect.'
@@ -86,11 +82,10 @@ app.post('/M01088472/login', async (req, res) => {
         }
 
         req.session.email = user.email;
-        res.send({ login: true, email: user.email });
+        return res.send({ login: true, email: user.email });
     } catch (err) {
         console.error('Login error:', err);
-
-        res.send({
+        return res.send({
             error: true,
             login: false,
             message: 'Server error during login.'
@@ -98,25 +93,34 @@ app.post('/M01088472/login', async (req, res) => {
     }
 });
 
+// Check login status
 app.get('/M01088472/login', (req, res) => {
     if (!req.session.email) {
-        return res.json({ login: false });
+        return res.send({ login: false });
     }
 
-    return res.json({ login: true, email: req.session.email });
+    return res.send({ login: true, email: req.session.email });
 });
 
 // Logout user
 app.delete('/M01088472/login', (req, res) => {
     req.session.destroy((err) => {
         if (err) {
-            res.send({ error: true, message: 'Logout failed.' });
+            return res.send({ error: true, message: 'Logout failed.' });
         }
         res.clearCookie('connect.sid');
-        res.json({ error: false, message: 'Logged out.' });
+        return res.json({ error: false, message: 'Logged out.' });
     });
 });
 
+
+app.get('/', (req, res) => {
+    res.redirect('/M01088472/');
+});
+
+app.get('/M01088472/*', (req, res) => {
+    res.sendFile('index.html', { root: 'public' });
+});
 
 async function startServer() {
     try {

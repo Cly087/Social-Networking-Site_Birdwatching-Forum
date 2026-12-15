@@ -6,10 +6,31 @@ class AuthManager {
         this.userNav = document.getElementById('user-view');
         this.guestNav = document.getElementById('guest-view');
 
+        this.checkSession();
         this.register();
         this.login();
         this.logout();
     }
+
+    toggleNav(isLoggedIn) {
+        if (!this.userNav || !this.guestNav) return;
+        this.guestNav.classList.toggle('hidden', isLoggedIn);
+        this.userNav.classList.toggle('hidden', !isLoggedIn);
+    }
+
+    async checkSession() {
+        try {
+            const response = await fetch('/M01088472/login');
+            const result = await response.json();
+
+            const isLoggedIn = response.ok && result.login === true;
+
+            this.toggleNav(isLoggedIn);
+        } catch (error) {
+            console.error('Session check failed:', error);
+        }
+    }
+
 
     register() {
         this.registerForm.addEventListener('submit', async (e) => {
@@ -18,16 +39,13 @@ class AuthManager {
             const status = document.getElementById('register-status');
             const data = Object.fromEntries(new FormData(e.target).entries());
 
-            // Clear previous messages
             status.textContent = '';
             status.className = 'form-status';
 
             try {
                 const response = await fetch('/M01088472/users', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(data)
                 });
 
@@ -39,13 +57,13 @@ class AuthManager {
                     return;
                 }
 
-                // Registration successful
                 status.textContent = 'Registration successful! Redirecting to login...';
                 status.classList.add('success');
+                this.registerForm.reset();
 
-                // Wait 2 seconds before navigating
                 setTimeout(() => {
-                    location.hash = "login";
+                    status.textContent = '';
+                    window.navigateToRoute('login');
                 }, 1500);
             } catch (error) {
                 console.error('Registration error:', error);
@@ -56,8 +74,6 @@ class AuthManager {
     }
 
     login() {
-        if (!this.loginForm) return;
-
         this.loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
 
@@ -70,9 +86,7 @@ class AuthManager {
             try {
                 const response = await fetch('/M01088472/login', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
+                    headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(data)
                 });
 
@@ -86,11 +100,12 @@ class AuthManager {
 
                 status.textContent = 'Login successful! Redirecting to browse...';
                 status.classList.add('success');
+                this.loginForm.reset();
 
                 setTimeout(() => {
-                    this.guestNav.classList.add('hidden');
-                    this.userNav.classList.remove('hidden');
-                    location.hash = "browse";
+                    status.textContent = '';
+                    this.toggleNav(true);
+                    window.navigateToRoute('browse');
                 }, 1500);
             } catch (error) {
                 console.error('Login error:', error);
@@ -101,7 +116,8 @@ class AuthManager {
     }
 
     logout() {
-        this.logoutBtn.addEventListener('click', async () => {
+        this.logoutBtn.addEventListener('click', async (event) => {
+            event.preventDefault();
             try {
                 const response = await fetch('/M01088472/login', { method: 'DELETE' });
 
@@ -110,9 +126,8 @@ class AuthManager {
                     return;
                 }
 
-                this.userNav.classList.add('hidden');
-                this.guestNav.classList.remove('hidden');
-                // window.navigateToRoute('login');
+                this.toggleNav(false);
+                window.navigateToRoute('login');
             } catch (error) {
                 console.error('Logout error:', error);
             }
