@@ -26,6 +26,9 @@ class AuthManager {
             const isLoggedIn = response.ok && result.login === true;
 
             this.toggleNav(isLoggedIn);
+            window.dispatchEvent(new CustomEvent('authstatechange', {
+                detail: { loggedIn: isLoggedIn }
+            }));
         } catch (error) {
             console.error('Session check failed:', error);
         }
@@ -105,6 +108,9 @@ class AuthManager {
                 setTimeout(() => {
                     status.textContent = '';
                     this.toggleNav(true);
+                    window.dispatchEvent(new CustomEvent('authstatechange', {
+                        detail: { loggedIn: true }
+                    }));
                     window.navigateToRoute('browse');
                 }, 1500);
             } catch (error) {
@@ -116,8 +122,8 @@ class AuthManager {
     }
 
     logout() {
-        this.logoutBtn.addEventListener('click', async (event) => {
-            event.preventDefault();
+        this.logoutBtn.addEventListener('click', async (e) => {
+            e.preventDefault();
             try {
                 const response = await fetch('/M01088472/login', { method: 'DELETE' });
 
@@ -127,6 +133,9 @@ class AuthManager {
                 }
 
                 this.toggleNav(false);
+                window.dispatchEvent(new CustomEvent('authstatechange', {
+                    detail: { loggedIn: false }
+                }));
                 window.navigateToRoute('login');
             } catch (error) {
                 console.error('Logout error:', error);

@@ -29,6 +29,7 @@ const client = new MongoClient(connectionURI, {
 
 const database = client.db("cst2120");
 const collection = database.collection("users");
+const contents = database.collection("contents");
 
 // Register user
 app.post('/M01088472/users', async (req, res) => {
@@ -113,6 +114,123 @@ app.delete('/M01088472/login', (req, res) => {
     });
 });
 
+// Create post
+app.post('/M01088472/contents', async (req, res) => {
+    if (!req.session.email) {
+        return res.send({
+            error: true,
+            message: 'Please log in to create a post.'
+        });
+    }
+
+    const title = req.body.title;
+    const body = req.body.body;
+
+    if (!title || !body) {
+        return res.send({
+            error: true,
+            message: 'A title and post body are required.'
+        });
+    }
+
+    const trimmedTitle = title.trim();
+    const trimmedBody = body.trim();
+
+    if (!trimmedTitle || !trimmedBody || trimmedTitle.length > 120 || trimmedBody.length > 2000) {
+        return res.send({
+            error: true,
+            message: 'Title must be 1-120 characters and post body must be 1-2000 characters.'
+        });
+    }
+
+    try {
+        const user = await collection.findOne(
+            { email: req.session.email },
+            { projection: { username: 1, name: 1 } }
+        );
+
+        if (!user) {
+            return res.send({
+                error: true,
+                message: 'Your account could not be found. Please log in again.'
+            });
+        }
+
+        const createdAt = new Date();
+        const post = {
+            title: trimmedTitle,
+            body: trimmedBody,
+            authorId: user._id,
+            author: {
+                username: user.username,
+                name: user.name
+            },
+            createdAt
+        };
+        const result = await contents.insertOne(post);
+
+        return res.send({
+            error: false,
+            message: 'Post published successfully.',
+            content: {
+                id: result.insertedId.toString(),
+                body: trimmedBody,
+                authorId: user._id.toString()
+            }
+        });
+    } catch (error) {
+        console.error('Post creation error:', error);
+        return res.send({
+            error: true,
+            message: 'Post could not be saved. Please try again.'
+        });
+    }
+});
+
+// Search posts
+app.get('/M01088472/contents', async (req, res) => {
+    if (!req.session.email) {
+        return res.send({
+            error: true,
+            message: 'Please log in to view posts.'
+        });
+    }
+
+    const query = String(req.query.q ?? '').trim().slice(0, 100);
+
+    try {
+        const filter = {};
+        if (query) {
+            const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            filter.$or = [
+                { title: { $regex: escapedQuery, $options: 'i' } },
+                { body: { $regex: escapedQuery, $options: 'i' } }
+            ];
+        }
+
+        const posts = await contents.find(filter).sort({ createdAt: -1 }).toArray();
+
+        const formattedPosts = posts.map((post) => ({
+            id: post._id.toString(),
+            title: post.title,
+            body: post.body,
+            authorId: post.authorId?.toString(),
+            author: post.author,
+            createdAt: post.createdAt
+        }));
+
+        return res.json({
+            error: false,
+            contents: formattedPosts
+        });
+    } catch (error) {
+        console.error('Post retrieval error:', error);
+        return res.send({
+            error: true,
+            message: 'Posts could not be loaded. Please try again.'
+        });
+    }
+});
 
 app.get('/', (req, res) => {
     res.redirect('/M01088472/');
