@@ -50,18 +50,6 @@
     --icon: url("../assets/group.svg");
 }
 
-.icon-heart {
-    --icon: url("../assets/heart.svg");
-}
-
-.icon-comment {
-    --icon: url("../assets/comment.svg");
-}
-
-.icon-share {
-    --icon: url("../assets/share.svg");
-}
-
 .icon-add {
     --icon: url("../assets/add.svg");
 }
@@ -452,33 +440,6 @@ main {
 
     p {
         line-height: 1.5;
-    }
-}
-
-.post-actions {
-    display: flex;
-    gap: 0.5rem;
-    padding-block-start: 0.75rem;
-    border-block-start: var(--border);
-
-    button {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.4rem;
-        padding: 0.5rem 0.75rem;
-        background-color: var(--elevated);
-        border: 0;
-        border-radius: var(--radius-md);
-        cursor: pointer;
-        transition: var(--transition);
-
-        &:active {
-            background-color: var(--bg-color);
-        }
-
-        &:last-child {
-            margin-inline-start: auto;
-        }
     }
 }
 
