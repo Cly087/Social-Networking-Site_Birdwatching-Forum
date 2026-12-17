@@ -78,7 +78,7 @@
 
             <!-- FEED -->
             <section id="browse">
-                <section id="browse-signed-out" class="signed-out-message">
+                <section id="guest-browse" class="guest-message">
                     <h2>Join the flock!</h2>
                     <p>Sign in to browse posts and keep up with the birders you follow.</p>
                 </section>
@@ -96,11 +96,11 @@
 
             <!-- FOLLOWING -->
             <section id="feed">
-                <section id="feed-signed-out" class="signed-out-message">
+                <section id="guest-feed" class="guest-message">
                     <h2>Join the flock!</h2>
                     <p>Sign in to browse posts and keep up with the birders you follow.</p>
                 </section>
-                <section id="feed-empty-state" class="feed-empty-state hidden">
+                <section id="feed-empty" class="feed-empty hidden">
                     <h2>No birds on the wire yet.</h2>
                     <p>Follow your favorite birders to keep up with their latest spots and photos.</p>
                 </section>
@@ -180,15 +180,12 @@
 
                             <label for="settings-name">Name</label>
                             <input type="text" id="settings-name" name="name" required>
-                            <p id="settings-name-error" class="error-msg"></p>
 
                             <label for="settings-username">Username</label>
                             <input type="text" id="settings-username" name="username" readonly>
-                            <p id="settings-username-error" class="error-msg"></p>
 
                             <label for="settings-email">Email</label>
                             <input type="email" id="settings-email" name="email" required>
-                            <p id="settings-email-error" class="error-msg"></p>
 
                             <label for="settings-bio">Bio</label>
                             <textarea id="settings-bio" name="bio" rows="3" maxlength="200"

@@ -11,9 +11,9 @@ class PostFeed {
         this.postTemplate = document.getElementById('post-template');
         this.postSearchForm = document.getElementById('search-form');
         this.postSearchInput = document.getElementById('search-input');
-        this.signedOutMessage = document.getElementById('browse-signed-out');
-        this.feedSignedOutMessage = document.getElementById('feed-signed-out');
-        this.feedEmptyState = document.getElementById('feed-empty-state');
+        this.signedOutMessage = document.getElementById('guest-browse');
+        this.feedSignedOutMessage = document.getElementById('guest-feed');
+        this.feedEmptyState = document.getElementById('feed-empty');
         this.postResults = document.getElementById('post-search-results');
         this.userSearchSection = document.getElementById('user-search-results-section');
         this.userSearchStatus = document.getElementById('user-search-status');
