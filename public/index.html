@@ -11,14 +11,16 @@
 <body>
     <!-- MAIN NAVBAR -->
     <nav class="main-nav">
-        <h1><a href="/M01088472"><img src="https://placehold.co/200x50?text=Birdwatching+Forum+Logo" alt="brand logo"></a>
+        <h1><a href="/M01088472"><img src="https://placehold.co/200x50?text=Birdwatching+Forum+Logo"
+                    alt="brand logo"></a>
         </h1>
 
         <!-- Search Bar -->
-        <search>
+        <form id="search-form">
             <span class="ui-icon icon-search"></span>
-            <input type="text" placeholder="Search...">
-        </search>
+            <input id="search-input" type="search" placeholder="Search users and posts...">
+            <button type="submit" class="btn-primary">Search</button>
+        </form>
 
         <!-- User Registration and Login -->
         <ul id="guest-view">
@@ -49,7 +51,8 @@
                 <li>
                     <a href="/M01088472" class="btn-secondary"><span class="ui-icon icon-explore"></span>Browse</a>
                 </li>
-                <li><a href="/M01088472/feed" class="btn-secondary"><span class="ui-icon icon-group"></span>Following</a>
+                <li><a href="/M01088472/feed" class="btn-secondary"><span
+                            class="ui-icon icon-group"></span>Following</a>
                 </li>
             </ul>
         </nav>
@@ -69,21 +72,38 @@
                         <span id="post-body-count">0 / 2000</span>
                         <button type="submit" class="btn-primary">Post</button>
                     </footer>
-                    <p id="post-status" class="form-status" role="status" aria-live="polite"></p>
+                    <p id="post-status" class="form-status"></p>
                 </form>
             </section>
 
             <!-- FEED -->
             <section id="browse">
-                <p id="browse-status" class="form-status" role="status" aria-live="polite"></p>
-                <div class="feed">
-                </div>
+                <section id="browse-signed-out" class="signed-out-message">
+                    <h2>Join the flock!</h2>
+                    <p>Sign in to browse posts and keep up with the birders you follow.</p>
+                </section>
+                <section id="user-search-results-section" class="user-search-results hidden">
+                    <h2>People</h2>
+                    <p id="user-search-status" class="form-status"></p>
+                    <ul id="user-search-results"></ul>
+                </section>
+                <section id="post-search-results" class="hidden">
+                    <h2 class="post-results-heading">Posts</h2>
+                    <p id="browse-status" class="form-status"></p>
+                    <div class="feed"></div>
+                </section>
             </section>
 
             <!-- FOLLOWING -->
             <section id="feed">
-                <h2>Join the flock!</h2>
-                <p>Sign in to follow other birders and keep up with their latest sightings.</p>
+                <section id="feed-signed-out" class="signed-out-message">
+                    <h2>Join the flock!</h2>
+                    <p>Sign in to browse posts and keep up with the birders you follow.</p>
+                </section>
+                <section id="feed-empty-state" class="feed-empty-state hidden">
+                    <h2>No birds on the wire yet.</h2>
+                    <p>Follow your favorite birders to keep up with their latest spots and photos.</p>
+                </section>
             </section>
 
             <!-- USER LOGIN -->
@@ -175,7 +195,7 @@
                                 placeholder="Tell fellow birders about yourself"></textarea>
 
                             <button type="submit" class="btn-primary">Save Changes</button>
-                            <p id="profile-form-status" class="form-status" role="status"></p>
+                            <p id="profile-form-status" class="form-status"></p>
                         </fieldset>
                     </form>
 
@@ -187,14 +207,12 @@
 
                             <label for="settings-current-password">Current password</label>
                             <input type="password" id="settings-current-password" name="currentPassword" required>
-                            <p id="settings-current-password-error" class="error-msg"></p>
 
                             <label for="settings-new-password">New password</label>
                             <input type="password" id="settings-new-password" name="newPassword" required>
-                            <p id="settings-new-password-error" class="error-msg"></p>
 
                             <button type="submit" class="btn-primary">Update Password</button>
-                            <p id="password-form-status" class="form-status" role="status"></p>
+                            <p id="password-form-status" class="form-status"></p>
                         </fieldset>
                     </form>
                 </div>

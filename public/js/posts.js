@@ -7,6 +7,16 @@ class PostFeed {
         this.browseStatus = document.getElementById('browse-status');
         this.postList = document.querySelector('#browse .feed');
         this.postTemplate = document.getElementById('post-template');
+        this.postSearchForm = document.getElementById('search-form');
+        this.postSearchInput = document.getElementById('search-input');
+        this.signedOutMessage = document.getElementById('browse-signed-out');
+        this.feedSignedOutMessage = document.getElementById('feed-signed-out');
+        this.feedEmptyState = document.getElementById('feed-empty-state');
+        this.postResults = document.getElementById('post-search-results');
+        this.userSearchSection = document.getElementById('user-search-results-section');
+        this.userSearchStatus = document.getElementById('user-search-status');
+        this.userSearchResults = document.getElementById('user-search-results');
+        this.isLoggedIn = false;
 
         this.bindEvents();
     }
@@ -15,7 +25,7 @@ class PostFeed {
         this.postBodyCount.textContent = `${this.postBody.value.length} / ${this.postBody.maxLength}`;
     }
 
-    renderPosts(posts) {
+    renderPosts(posts, query = '') {
         const fragment = document.createDocumentFragment();
 
         for (const post of posts) {
@@ -55,15 +65,21 @@ class PostFeed {
         if (posts.length) {
             this.browseStatus.textContent = '';
         } else {
-            this.browseStatus.textContent = 'No posts yet. Be the first to share a sighting!';
+            this.browseStatus.textContent = query
+                ? 'No posts matched your search.'
+                : 'No posts yet. Be the first to share a sighting!';
         }
     }
 
-    async loadPosts() {
+    async loadPosts(query = '') {
         this.browseStatus.textContent = '';
+        this.browseStatus.className = 'form-status';
 
         try {
-            const response = await fetch('/M01088472/contents');
+            const searchParams = new URLSearchParams();
+            if (query) searchParams.set('q', query);
+            const queryString = searchParams.toString();
+            const response = await fetch(`/M01088472/contents${queryString ? `?${queryString}` : ''}`);
             const result = await response.json();
 
             if (!response.ok || result.error) {
@@ -74,7 +90,7 @@ class PostFeed {
             }
 
             this.browseStatus.classList.remove('error');
-            this.renderPosts(result.contents);
+            this.renderPosts(result.contents, query);
         } catch (error) {
             console.error('Post loading failed:', error);
             this.postList.replaceChildren();
@@ -83,17 +99,102 @@ class PostFeed {
         }
     }
 
+    renderUsers(users) {
+        const fragment = document.createDocumentFragment();
+
+        for (const user of users) {
+            const item = document.createElement('li');
+            const username = document.createElement('strong');
+            username.textContent = user.username ? `@${user.username}` : 'Birder';
+            item.append(username);
+
+            if (user.name) {
+                const name = document.createElement('span');
+                name.textContent = ` — ${user.name}`;
+                item.append(name);
+            }
+
+            fragment.append(item);
+        }
+
+        this.userSearchResults.replaceChildren(fragment);
+    }
+
+    async searchUsers(query) {
+        this.userSearchSection.classList.remove('hidden');
+        this.userSearchStatus.textContent = 'Searching people...';
+        this.userSearchStatus.className = 'form-status';
+        this.userSearchResults.replaceChildren();
+
+        try {
+            const searchParams = new URLSearchParams({ q: query });
+            const response = await fetch(`/M01088472/users?${searchParams}`);
+            const result = await response.json();
+
+            if (!response.ok || result.error) {
+                this.userSearchStatus.textContent = result.message || 'Users could not be searched.';
+                this.userSearchStatus.classList.add('error');
+                return;
+            }
+
+            this.renderUsers(result.users);
+            this.userSearchStatus.textContent = result.users.length
+                ? `${result.users.length} user${result.users.length === 1 ? '' : 's'} found.`
+                : 'No users matched your search.';
+        } catch (error) {
+            console.error('User search failed:', error);
+            this.userSearchStatus.textContent = 'Could not search users. Please try again.';
+            this.userSearchStatus.classList.add('error');
+        }
+    }
+
+    async search(query) {
+        const userSearch = query
+            ? this.searchUsers(query)
+            : Promise.resolve();
+
+        if (!query) {
+            this.userSearchSection.classList.add('hidden');
+            this.userSearchStatus.textContent = '';
+            this.userSearchResults.replaceChildren();
+        }
+
+        if (!this.isLoggedIn) {
+            await userSearch;
+            this.postList.replaceChildren();
+            return;
+        }
+
+        await Promise.all([userSearch, this.loadPosts(query)]);
+    }
+
     bindEvents() {
         this.postBody.addEventListener('input', () => this.updatePostBodyCount());
 
         window.addEventListener('authstatechange', (e) => {
+            this.isLoggedIn = e.detail.loggedIn;
+            this.signedOutMessage.classList.toggle('hidden', this.isLoggedIn);
+            this.feedSignedOutMessage.classList.toggle('hidden', this.isLoggedIn);
+            this.feedEmptyState.classList.toggle('hidden', !this.isLoggedIn);
+            this.postResults.classList.toggle('hidden', !this.isLoggedIn);
+
             if (e.detail.loggedIn) {
-                this.loadPosts();
+                this.loadPosts(this.postSearchInput.value.trim());
             } else {
                 this.postList.replaceChildren();
-                this.browseStatus.textContent = 'Sign in to view posts.';
-                this.browseStatus.classList.remove('error');
+                this.browseStatus.textContent = '';
+                this.browseStatus.className = 'form-status';
             }
+        });
+
+        this.postSearchForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const query = this.postSearchInput.value.trim();
+
+            if (window.location.pathname !== '/M01088472') {
+                window.navigateToRoute('browse');
+            }
+            this.search(query);
         });
 
         this.postForm.addEventListener('submit', async (e) => {

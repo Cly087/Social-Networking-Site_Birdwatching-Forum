@@ -79,15 +79,15 @@ for (const id of authPages) {
     });
 }
 
-document.addEventListener("click", (event) => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
-        event.shiftKey || event.altKey) return;
+document.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey ||
+        e.shiftKey || e.altKey) return;
 
-    const link = event.target instanceof Element ? event.target.closest("a") : null;
+    const link = e.target instanceof Element ? e.target.closest("a") : null;
     if (!link || link.target || link.origin !== location.origin ||
         (link.pathname !== basePath && !link.pathname.startsWith(`${basePath}/`))) return;
 
-    event.preventDefault();
+    e.preventDefault();
     history.pushState(null, "", link.pathname);
     showPage();
 });

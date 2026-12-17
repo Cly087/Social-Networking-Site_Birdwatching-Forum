@@ -59,6 +59,43 @@ app.post('/M01088472/users', async (req, res) => {
     }
 });
 
+// Search users
+app.get('/M01088472/users', async (req, res) => {
+    const query = String(req.query.q ?? '').trim().slice(0, 100);
+
+    if (!query) {
+        return res.json({ error: false, users: [] });
+    }
+
+    try {
+        const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const users = await collection.find(
+            {
+                $or: [
+                    { username: { $regex: escapedQuery, $options: 'i' } },
+                    { name: { $regex: escapedQuery, $options: 'i' } }
+                ]
+            },
+            { projection: { username: 1, name: 1 } }
+        ).limit(20).toArray();
+
+        return res.json({
+            error: false,
+            users: users.map((user) => ({
+                id: user._id.toString(),
+                username: user.username || '',
+                name: user.name || ''
+            }))
+        });
+    } catch (error) {
+        console.error('User search error:', error);
+        return res.status(500).json({
+            error: true,
+            message: 'Users could not be searched. Please try again.'
+        });
+    }
+});
+
 // Login user
 app.post('/M01088472/login', async (req, res) => {
     try {
