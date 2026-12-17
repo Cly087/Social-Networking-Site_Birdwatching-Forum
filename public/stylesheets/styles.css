@@ -227,22 +227,17 @@ textarea {
     #search-form {
         display: flex;
         align-items: center;
-        position: relative;
         inline-size: 40%;
 
         input {
             inline-size: 100%;
-            text-indent: 1.5rem;
+            border-radius: var(--radius-md) 0 0 var(--radius-md);
+            outline-offset: -2.5px;
         }
 
         .btn-primary {
-            margin-inline-start: 0.5rem;
-        }
-
-        .ui-icon {
-            position: absolute;
-            inset-inline-start: 1rem;
-            pointer-events: none;
+            padding-block: 0.6rem;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
         }
     }
 }
@@ -364,10 +359,9 @@ main {
 
 .guest-message {
     display: grid;
-    justify-items: center;
     gap: 0.75rem;
-    inline-size: min(50dvw, 36rem);
-    margin: 3rem auto;
+    inline-size: 50dvw;
+    margin-block: 1rem;
     padding: 2rem;
     text-align: center;
     background-color: var(--surface);
@@ -454,7 +448,7 @@ main {
     display: grid;
     justify-items: center;
     gap: 0.75rem;
-    inline-size: min(50dvw, 36rem);
+    inline-size: 50dvw;
     padding: 2rem;
     text-align: center;
     background-color: var(--surface);
