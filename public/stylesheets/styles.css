@@ -379,7 +379,7 @@ main {
     }
 }
 
-.post-results-heading,
+#post-search-results>h2,
 #browse-status {
     inline-size: 50dvw;
     margin-inline: auto;

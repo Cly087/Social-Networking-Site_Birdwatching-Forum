@@ -6,17 +6,19 @@ import 'dotenv/config';
 
 const app = express();
 
-app.use(bodyParser.json());
-app.use('/M01088472', express.static('public'));
+function configureMiddleware() {
+    app.use(bodyParser.json());
+    app.use('/M01088472', express.static('public'));
 
-app.use(
-    session({
-        secret: process.env.SESSION_SECRET,
-        cookie: { maxAge: 24 * 60 * 60 * 1000 },
-        resave: false,
-        saveUninitialized: true
-    })
-);
+    app.use(
+        session({
+            secret: process.env.SESSION_SECRET,
+            cookie: { maxAge: 24 * 60 * 60 * 1000 },
+            resave: false,
+            saveUninitialized: true
+        })
+    );
+}
 
 const connectionURI = process.env.MONGODB_URI;
 const client = new MongoClient(connectionURI, {
@@ -31,8 +33,12 @@ const database = client.db("cst2120");
 const collection = database.collection("users");
 const contents = database.collection("contents");
 
-// Register user
-app.post('/M01088472/users', async (req, res) => {
+function escapeRegex(query) {
+    return query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function registerAccountRoutes() {
+    app.post('/M01088472/users', async (req, res) => {
     const newUser = req.body;
     console.log("Data received: " + JSON.stringify(newUser));
 
@@ -57,10 +63,9 @@ app.post('/M01088472/users', async (req, res) => {
             message: "Registration failed"
         });
     }
-});
+    });
 
-// Search users
-app.get('/M01088472/users', async (req, res) => {
+    app.get('/M01088472/users', async (req, res) => {
     const query = String(req.query.q ?? '').trim().slice(0, 100);
 
     if (!query) {
@@ -68,7 +73,7 @@ app.get('/M01088472/users', async (req, res) => {
     }
 
     try {
-        const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const escapedQuery = escapeRegex(query);
         const users = await collection.find(
             {
                 $or: [
@@ -94,10 +99,11 @@ app.get('/M01088472/users', async (req, res) => {
             message: 'Users could not be searched. Please try again.'
         });
     }
-});
+    });
+}
 
-// Login user
-app.post('/M01088472/login', async (req, res) => {
+function registerSessionRoutes() {
+    app.post('/M01088472/login', async (req, res) => {
     try {
         const { email, password } = req.body;
 
@@ -129,19 +135,17 @@ app.post('/M01088472/login', async (req, res) => {
             message: 'Server error during login.'
         });
     }
-});
+    });
 
-// Check login status
-app.get('/M01088472/login', (req, res) => {
+    app.get('/M01088472/login', (req, res) => {
     if (!req.session.email) {
         return res.send({ login: false });
     }
 
     return res.send({ login: true, email: req.session.email });
-});
+    });
 
-// Logout user
-app.delete('/M01088472/login', (req, res) => {
+    app.delete('/M01088472/login', (req, res) => {
     req.session.destroy((err) => {
         if (err) {
             return res.send({ error: true, message: 'Logout failed.' });
@@ -149,10 +153,11 @@ app.delete('/M01088472/login', (req, res) => {
         res.clearCookie('connect.sid');
         return res.json({ error: false, message: 'Logged out.' });
     });
-});
+    });
+}
 
-// Create post
-app.post('/M01088472/contents', async (req, res) => {
+function registerContentRoutes() {
+    app.post('/M01088472/contents', async (req, res) => {
     if (!req.session.email) {
         return res.send({
             error: true,
@@ -222,10 +227,9 @@ app.post('/M01088472/contents', async (req, res) => {
             message: 'Post could not be saved. Please try again.'
         });
     }
-});
+    });
 
-// Search posts
-app.get('/M01088472/contents', async (req, res) => {
+    app.get('/M01088472/contents', async (req, res) => {
     if (!req.session.email) {
         return res.send({
             error: true,
@@ -238,7 +242,7 @@ app.get('/M01088472/contents', async (req, res) => {
     try {
         const filter = {};
         if (query) {
-            const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const escapedQuery = escapeRegex(query);
             filter.$or = [
                 { title: { $regex: escapedQuery, $options: 'i' } },
                 { body: { $regex: escapedQuery, $options: 'i' } }
@@ -267,15 +271,18 @@ app.get('/M01088472/contents', async (req, res) => {
             message: 'Posts could not be loaded. Please try again.'
         });
     }
-});
+    });
+}
 
-app.get('/', (req, res) => {
-    res.redirect('/M01088472/');
-});
+function registerPageRoutes() {
+    app.get('/', (req, res) => {
+        res.redirect('/M01088472/');
+    });
 
-app.get('/M01088472/*', (req, res) => {
-    res.sendFile('index.html', { root: 'public' });
-});
+    app.get('/M01088472/*', (req, res) => {
+        res.sendFile('index.html', { root: 'public' });
+    });
+}
 
 async function startServer() {
     try {
@@ -291,4 +298,9 @@ async function startServer() {
     }
 }
 
+configureMiddleware();
+registerAccountRoutes();
+registerSessionRoutes();
+registerContentRoutes();
+registerPageRoutes();
 startServer();
