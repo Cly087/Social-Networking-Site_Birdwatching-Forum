@@ -515,28 +515,3 @@ main {
         color: var(--pink);
     }
 }
-
-/* ==================== FOOTER ==================== */
-.site-footer {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin-block-start: 5rem;
-    border-block-start: 1px solid var(--light-green);
-
-    div {
-        padding: 1rem;
-    }
-
-    h2 {
-        margin-block-end: 1rem;
-        font-size: large;
-    }
-
-    ul {
-        list-style-type: none;
-    }
-
-    li {
-        line-height: 1.5;
-    }
-}
