@@ -1,3 +1,5 @@
+import { navigateToRoute } from './navigation.js';
+
 class PostFeed {
     constructor() {
         this.postForm = document.getElementById('post-form');
@@ -43,12 +45,7 @@ class PostFeed {
             author.textContent = post.author?.name || post.author?.username || 'Unknown birder';
             author.removeAttribute('href');
 
-            if (isInvalidDate) {
-                time.textContent = '';
-            } else {
-                const formattedDate = createdAt.toLocaleString();
-                time.textContent = '· ' + formattedDate;
-            }
+            time.textContent = isInvalidDate ? '' : `· ${createdAt.toLocaleString()}`;
 
             if (!isInvalidDate) {
                 time.dateTime = createdAt.toISOString();
@@ -62,13 +59,12 @@ class PostFeed {
         }
 
         this.postList.replaceChildren(fragment);
-        if (posts.length) {
-            this.browseStatus.textContent = '';
-        } else {
-            this.browseStatus.textContent = query
-                ? 'No posts matched your search.'
-                : 'No posts yet. Be the first to share a sighting!';
-        }
+        const noPostsMessage = query
+            ? 'No posts matched your search.'
+            : 'No posts yet. Be the first to share a sighting!';
+        this.browseStatus.textContent = posts.length
+            ? ''
+            : noPostsMessage;
     }
 
     async loadPosts(query = '') {
@@ -192,7 +188,7 @@ class PostFeed {
             const query = this.postSearchInput.value.trim();
 
             if (window.location.pathname !== '/M01088472') {
-                window.navigateToRoute('browse');
+                navigateToRoute('browse');
             }
             this.search(query);
         });
@@ -237,4 +233,6 @@ class PostFeed {
     }
 }
 
-const postFeed = new PostFeed();
+export function initialisePostFeed() {
+    return new PostFeed();
+}

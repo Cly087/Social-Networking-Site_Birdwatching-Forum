@@ -9,8 +9,7 @@ const defaultPage = "browse";
 let lastPage = defaultPage;
 
 function routePath(page) {
-    if (page === defaultPage) return basePath;
-    return `${basePath}/${page}`;
+    return page === defaultPage ? basePath : `${basePath}/${page}`;
 }
 
 function currentPage() {
@@ -64,39 +63,40 @@ function showPage() {
     }
 }
 
-for (const id of authPages) {
-    const dialog = document.getElementById(id);
-
-    dialog.addEventListener("close", () => {
-        if (currentPage() === id) {
-            history.replaceState(null, "", routePath(lastPage));
-            showPage();
-        }
-    });
-
-    dialog.addEventListener("click", (e) => {
-        if (e.target === dialog) dialog.close();
-    });
-}
-
-document.addEventListener("click", (e) => {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey ||
-        e.shiftKey || e.altKey) return;
-
-    const link = e.target instanceof Element ? e.target.closest("a") : null;
-    if (!link || link.target || link.origin !== location.origin ||
-        (link.pathname !== basePath && !link.pathname.startsWith(`${basePath}/`))) return;
-
-    e.preventDefault();
-    history.pushState(null, "", link.pathname);
-    showPage();
-});
-
-window.addEventListener("popstate", showPage);
-window.navigateToRoute = (page) => {
+export function navigateToRoute(page) {
     history.pushState(null, "", routePath(page));
     showPage();
-};
+}
 
-// Run once on page load
-showPage();
+export function initialiseNavigation() {
+    for (const id of authPages) {
+        const dialog = document.getElementById(id);
+
+        dialog.addEventListener("close", () => {
+            if (currentPage() === id) {
+                history.replaceState(null, "", routePath(lastPage));
+                showPage();
+            }
+        });
+
+        dialog.addEventListener("click", (e) => {
+            if (e.target === dialog) dialog.close();
+        });
+    }
+
+    document.addEventListener("click", (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey ||
+            e.shiftKey || e.altKey) return;
+
+        const link = e.target instanceof Element ? e.target.closest("a") : null;
+        if (!link || link.target || link.origin !== location.origin ||
+            (link.pathname !== basePath && !link.pathname.startsWith(`${basePath}/`))) return;
+
+        e.preventDefault();
+        history.pushState(null, "", link.pathname);
+        showPage();
+    });
+
+    window.addEventListener("popstate", showPage);
+    showPage();
+}

@@ -1,3 +1,5 @@
+import { navigateToRoute } from './navigation.js';
+
 class AuthManager {
     constructor() {
         this.loginForm = document.getElementById('login-form');
@@ -66,7 +68,7 @@ class AuthManager {
 
                 setTimeout(() => {
                     status.textContent = '';
-                    window.navigateToRoute('login');
+                    navigateToRoute('login');
                 }, 1500);
             } catch (error) {
                 console.error('Registration error:', error);
@@ -111,7 +113,7 @@ class AuthManager {
                     window.dispatchEvent(new CustomEvent('authstatechange', {
                         detail: { loggedIn: true }
                     }));
-                    window.navigateToRoute('browse');
+                    navigateToRoute('browse');
                 }, 1500);
             } catch (error) {
                 console.error('Login error:', error);
@@ -136,7 +138,7 @@ class AuthManager {
                 window.dispatchEvent(new CustomEvent('authstatechange', {
                     detail: { loggedIn: false }
                 }));
-                window.navigateToRoute('login');
+                navigateToRoute('login');
             } catch (error) {
                 console.error('Logout error:', error);
             }
@@ -144,4 +146,6 @@ class AuthManager {
     }
 }
 
-const authManager = new AuthManager();
+export function initialiseAuth() {
+    return new AuthManager();
+}

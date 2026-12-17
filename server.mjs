@@ -89,7 +89,7 @@ app.get('/M01088472/users', async (req, res) => {
         });
     } catch (error) {
         console.error('User search error:', error);
-        return res.status(500).json({
+        return res.send({
             error: true,
             message: 'Users could not be searched. Please try again.'
         });
